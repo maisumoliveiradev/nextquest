@@ -1,0 +1,97 @@
+/* ── Design tokens ─────────────────────────────────────────────────────────── */
+
+:root {
+  /* Paleta dark — inspirada em hype.games */
+  --bg: #060e1a;
+  --surface: #0d1e31;
+  --border: #16304a;
+  --accent: #00e676;
+  --accent-hover: #00bf60;
+  --danger: #ff5252;
+  --text-primary: #eef4ff;
+  --text-secondary: #7ba0bb;
+  --text-muted: #3d5f78;
+
+  /* Espaçamento / forma */
+  --radius-sm: 0.5rem;
+  --radius-lg: 1rem;
+  --shadow-md: 0 4px 24px rgba(0, 0, 0, 0.3);
+  --max-width: 1100px;
+
+  /* Tipografia */
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Tema claro (sistema) — versão clara da paleta hype.games */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #eef4f9;
+    --surface: #ffffff;
+    --border: #b8d0e8;
+    --text-primary: #06101c;
+    --text-secondary: #2e5570;
+    --text-muted: #6a94ad;
+    --shadow-md: 0 4px 24px rgba(0, 0, 0, 0.08);
+  }
+}
+
+/* ── Reset ─────────────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  min-width: 320px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.2;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+input,
+select,
+button,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Scrollbar discreta */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
