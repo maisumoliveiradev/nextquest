@@ -1,0 +1,230 @@
+/* App.module.css */
+
+.appShell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+/* ── Header ────────────────────────────────────────────────────────────────── */
+
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.headerInner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0.6rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo {
+  font-size: 1.75rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.siteTitle {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.siteSubtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ── Content area (abaixo do filter bar) ───────────────────────────────────── */
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Quando sidebar aberta: sidebar colada à esquerda da página, resultado ocupa o resto */
+.contentWithSidebar {
+  flex-direction: row;
+  align-items: flex-start;
+  max-width: 100%;
+  margin: 0;
+}
+
+/* ── Result area ────────────────────────────────────────────────────────────── */
+
+.resultArea {
+  flex: 1;
+  padding: 2rem 1.5rem;
+  min-height: 400px;
+}
+
+/* ── Idle state prompt ─────────────────────────────────────────────────────── */
+
+.idlePrompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 360px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 34ch;
+  margin: 0 auto;
+}
+
+.idleIcon {
+  font-size: 3rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Ícone exibido apenas em desktop (painel à esquerda → 👈) */
+.idleIconDesktop {
+  display: inline;
+}
+
+/* Ícone exibido apenas em mobile (painel acima → ☝️) */
+.idleIconMobile {
+  display: none;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ── Game grid (8 cards por página, infinite scroll) ───────────────────────── */
+
+.gameGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(256px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Sentinel invisível — aciona o IntersectionObserver */
+.sentinel {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+/* Mini loading (aparece enquanto loadMore busca do pool) */
+.loadingMore {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.miniSpinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mensagem ao esgotar todos os resultados */
+.endMessage {
+  text-align: center;
+  padding: 1.5rem 0 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+/* ── Footer ────────────────────────────────────────────────────────────────── */
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  /* Em mobile, sidebar vai para cima do resultado */
+  .contentWithSidebar {
+    flex-direction: column;
+  }
+
+  .resultArea {
+    padding: 1.25rem 1rem;
+    width: 100%;
+  }
+
+  .gameGrid {
+    gap: 0.85rem;
+  }
+
+  .idlePrompt {
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* Em mobile o painel fica acima → mostra ☝️, esconde 👈 */
+  .idleIconDesktop {
+    display: none;
+  }
+
+  .idleIconMobile {
+    display: inline;
+  }
+}
