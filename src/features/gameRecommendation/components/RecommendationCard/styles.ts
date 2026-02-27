@@ -13,8 +13,7 @@ export const Card = styled.article<{ $featured?: boolean }>`
     box-shadow 0.18s ease;
   container-type: inline-size;
   ${({ $featured }) =>
-    $featured &&
-    `box-shadow: 0 0 0 1px var(--accent), var(--shadow-md);`}
+    $featured && `box-shadow: 0 0 0 1px var(--accent), var(--shadow-md);`}
 
   &:hover {
     transform: translateY(-3px);

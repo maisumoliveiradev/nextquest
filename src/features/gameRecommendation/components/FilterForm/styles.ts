@@ -134,8 +134,7 @@ export const AdvancedBtn = styled.button<{ $active?: boolean }>`
   border: 1.5px solid
     ${({ $active }) => ($active ? "var(--accent)" : "var(--border)")};
   background: ${({ $active }) => ($active ? "var(--accent)" : "transparent")};
-  color: ${({ $active }) =>
-    $active ? "#060e1a" : "var(--text-secondary)"};
+  color: ${({ $active }) => ($active ? "#060e1a" : "var(--text-secondary)")};
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
