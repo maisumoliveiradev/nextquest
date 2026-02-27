@@ -1,19 +1,19 @@
 import styled from "styled-components";
 
-export const Content = styled.div<{ $withSidebar?: boolean }>`
+export const Main = styled.div`
+  position: relative;
   flex: 1;
   display: flex;
-  flex-direction: ${({ $withSidebar }) => ($withSidebar ? "row" : "column")};
-  max-width: ${({ $withSidebar }) =>
-    $withSidebar ? "100%" : "var(--max-width)"};
-  width: 100%;
-  margin: ${({ $withSidebar }) => ($withSidebar ? "0" : "0 auto")};
-  align-items: ${({ $withSidebar }) =>
-    $withSidebar ? "flex-start" : "stretch"};
+  flex-direction: column;
+`;
 
-  @media (max-width: 768px) {
-    flex-direction: column;
-  }
+export const Content = styled.div`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto;
 `;
 
 export const ResultArea = styled.main`

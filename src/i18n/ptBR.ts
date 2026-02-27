@@ -35,7 +35,7 @@
   filterBar: {
     ariaForm: "Filtros de recomendação",
     labelPlatform: "Plataforma",
-    labelGenre: "Gênero / Tag",
+    labelGenre: "Gênero",
     labelRam: "RAM disponível",
     ramPlaceholder: "GB, ex: 8",
     genreAll: "Todos os gêneros",

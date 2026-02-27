@@ -8,7 +8,7 @@ import { TAG_CATEGORIES } from '../../features/gameRecommendation/utils/tagCateg
 import { strings } from '../../i18n/ptBR';
 import type { Platform } from '../../features/gameRecommendation/types/filters';
 import type { ValidationErrors } from './types';
-import { Content, ResultArea } from './styles';
+import { Main, Content, ResultArea } from './styles';
 
 const GENRE_TAGS = new Set(TAG_CATEGORIES['Gênero']);
 
@@ -97,7 +97,7 @@ export function Home() {
         onSubmit={handleSubmit}
       />
 
-      <Content $withSidebar={advancedOpen}>
+      <Main>
         {advancedOpen && (
           <AdvancedFilters
             selectedTags={selectedTags}
@@ -106,22 +106,24 @@ export function Home() {
           />
         )}
 
-        <ResultArea
-          aria-live="polite"
-          aria-label={strings.app.ariaMain}
-        >
-          <ResultPanel
-            status={status}
-            games={games}
-            error={error}
-            hasMore={hasMore}
-            advancedOpen={advancedOpen}
-            swapRandom={swapRandom}
-            loadNext={loadNext}
-            showAll={showAll}
-          />
-        </ResultArea>
-      </Content>
+        <Content>
+          <ResultArea
+            aria-live="polite"
+            aria-label={strings.app.ariaMain}
+          >
+            <ResultPanel
+              status={status}
+              games={games}
+              error={error}
+              hasMore={hasMore}
+              advancedOpen={advancedOpen}
+              swapRandom={swapRandom}
+              loadNext={loadNext}
+              showAll={showAll}
+            />
+          </ResultArea>
+        </Content>
+      </Main>
     </AppShell>
   );
 }

@@ -24,24 +24,24 @@ const slideDown = keyframes`
 
 export const Panel = styled.aside`
   width: 220px;
-  flex-shrink: 0;
   background: var(--surface);
   border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   animation: ${slideIn} 0.22s ease;
   overflow-y: auto;
-  max-height: calc(100vh - 56px - 60px);
-  position: sticky;
-  top: calc(56px + 60px);
-  align-self: flex-start;
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 5;
 
   @media (max-width: 768px) {
+    position: static;
     width: 100%;
     border-right: none;
     border-bottom: 1px solid var(--border);
     max-height: 40vh;
-    position: static;
     animation: ${slideDown} 0.22s ease;
   }
 `;
