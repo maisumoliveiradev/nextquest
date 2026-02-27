@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Monitor, Globe, Gamepad2, TriangleAlert } from 'lucide-react';
 import type { Platform } from '../../types/filters';
 import { TAG_CATEGORIES } from '../../utils/tagCategories';
