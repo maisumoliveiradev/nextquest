@@ -33,9 +33,10 @@
 
 .panelHeader {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 1rem 0.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 0.8rem 1rem 0.75rem;
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
@@ -63,10 +64,17 @@
   border-radius: var(--radius-sm);
   transition: background 0.15s;
   white-space: nowrap;
+  /* sempre ocupa espaço — evita layout shift */
+  visibility: visible;
+}
+
+.clearBtnHidden {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .clearBtn:hover {
-  background: rgba(248, 113, 113, 0.12);
+  background: rgba(255, 82, 82, 0.12);
 }
 
 /* ── Groups ────────────────────────────────────────────────────────────────── */

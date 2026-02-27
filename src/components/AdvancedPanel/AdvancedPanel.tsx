@@ -39,15 +39,19 @@ export function AdvancedPanel({
       id="advanced-panel"
       className={styles.panel}
       aria-label={strings.advancedPanel.ariaLabel}
+      onClick={(e) => e.stopPropagation()}
     >
       {/* ── Header ───────────────────────────────────────────────── */}
       <div className={styles.panelHeader}>
         <h2 className={styles.panelTitle}>{strings.advancedPanel.title}</h2>
-        {selectedTags.length > 0 && (
-          <button type="button" className={styles.clearBtn} onClick={onClear}>
-            {strings.advancedPanel.clearBtn(selectedTags.length)}
-          </button>
-        )}
+        <button
+          type="button"
+          className={`${styles.clearBtn}${selectedTags.length === 0 ? ` ${styles.clearBtnHidden}` : ''}`}
+          onClick={onClear}
+          tabIndex={selectedTags.length === 0 ? -1 : 0}
+        >
+          {strings.advancedPanel.clearBtn(selectedTags.length)}
+        </button>
       </div>
 
       {/* ── Grupos de tags ──────────────────────────────────────────── */}
