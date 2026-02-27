@@ -34,7 +34,7 @@ export const Panel = styled.aside`
   left: 0;
   top: 0;
   bottom: 0;
-  z-index: 5;
+  z-index: 9;
 
   @media (max-width: 768px) {
     position: static;
