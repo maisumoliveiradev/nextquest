@@ -6,7 +6,12 @@ import { RecommendationCard } from '../RecommendationCard';
 import { strings } from '../../../../i18n/ptBR';
 import { useInfiniteScroll } from './hooks';
 import type { ResultPanelProps } from './types';
-import styles from './styles.module.css';
+import {
+  IdlePrompt, IdleIcon, IdleIconDesktop, IdleIconMobile,
+  GameGrid, SingleResult, SingleActions,
+  BtnRandom, BtnShowAll, BtnShowMore,
+  ShowAllRow, EndMessage, ScrollSentinel, LoadingMore, Spinner,
+} from './styles';
 
 export function ResultPanel({
   status,
@@ -27,23 +32,23 @@ export function ResultPanel({
   return (
     <>
       {status === 'idle' && (
-        <div className={styles.idlePrompt}>
-          <span className={styles.idleIcon} aria-hidden="true">
+        <IdlePrompt>
+          <IdleIcon aria-hidden="true">
             {advancedOpen ? (
               <>
-                <span className={styles.idleIconDesktop}>
+                <IdleIconDesktop>
                   <ChevronLeft size={36} strokeWidth={1.5} />
-                </span>
-                <span className={styles.idleIconMobile}>
+                </IdleIconDesktop>
+                <IdleIconMobile>
                   <ChevronUp size={36} strokeWidth={1.5} />
-                </span>
+                </IdleIconMobile>
               </>
             ) : (
               <Settings size={36} strokeWidth={1.5} />
             )}
-          </span>
+          </IdleIcon>
           <p>{advancedOpen ? strings.idle.withPanel : strings.idle.withoutPanel}</p>
-        </div>
+        </IdlePrompt>
       )}
 
       {status === 'loading' && <LoadingState />}
@@ -56,80 +61,62 @@ export function ResultPanel({
         <section aria-label={strings.app.ariaResults}>
           {games.length === 1 ? (
             <>
-              <div className={styles.singleResult}>
+              <SingleResult>
                 <RecommendationCard game={games[0]} isFirst />
-              </div>
+              </SingleResult>
 
               {hasMore ? (
-                <div className={styles.singleActions}>
-                  <button
-                    type="button"
-                    className={styles.btnRandom}
-                    onClick={swapRandom}
-                  >
+                <SingleActions>
+                  <BtnRandom type="button" onClick={swapRandom}>
                     <Shuffle size={16} aria-hidden="true" />
                     {strings.results.swapRandom}
-                  </button>
+                  </BtnRandom>
 
-                  <button
-                    type="button"
-                    className={styles.btnShowAll}
-                    onClick={showAll}
-                  >
+                  <BtnShowAll type="button" onClick={showAll}>
                     <ListPlus size={16} aria-hidden="true" />
                     {strings.results.showAll}
-                  </button>
+                  </BtnShowAll>
 
-                  <button
-                    type="button"
-                    className={styles.btnShowMore}
-                    onClick={loadNext}
-                  >
+                  <BtnShowMore type="button" onClick={loadNext}>
                     {strings.results.showMore}
-                  </button>
-                </div>
+                  </BtnShowMore>
+                </SingleActions>
               ) : (
-                <p className={styles.endMessage}>
-                  {strings.results.endSingular(games.length)}
-                </p>
+                <EndMessage>{strings.results.endSingular(games.length)}</EndMessage>
               )}
             </>
           ) : (
             <>
-              <div className={styles.gameGrid}>
+              <GameGrid>
                 {games.map((game, i) => (
                   <RecommendationCard key={game.id} game={game} isFirst={i === 0} />
                 ))}
-              </div>
+              </GameGrid>
 
-              <div ref={sentinelRef} className={styles.scrollSentinel}>
+              <ScrollSentinel ref={sentinelRef}>
                 {loadingMore && (
-                  <div className={styles.loadingMore} aria-live="polite">
-                    <span className={styles.spinner} aria-hidden="true" />
+                  <LoadingMore aria-live="polite">
+                    <Spinner aria-hidden="true" />
                     {strings.results.loadingMore}
-                  </div>
+                  </LoadingMore>
                 )}
-              </div>
+              </ScrollSentinel>
 
               {hasMore && !loadingMore && (
-                <div className={styles.showAllRow}>
-                  <button
-                    type="button"
-                    className={styles.btnShowAll}
-                    onClick={showAll}
-                  >
+                <ShowAllRow>
+                  <BtnShowAll type="button" onClick={showAll}>
                     <ListPlus size={16} aria-hidden="true" />
                     {strings.results.showAll}
-                  </button>
-                </div>
+                  </BtnShowAll>
+                </ShowAllRow>
               )}
 
               {!hasMore && !loadingMore && (
-                <p className={styles.endMessage}>
+                <EndMessage>
                   {games.length === 1
                     ? strings.results.endSingular(games.length)
                     : strings.results.endPlural(games.length)}
-                </p>
+                </EndMessage>
               )}
             </>
           )}
