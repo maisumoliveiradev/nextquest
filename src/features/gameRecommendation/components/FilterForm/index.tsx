@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Monitor, Globe, Gamepad2, TriangleAlert } from 'lucide-react';
-import type { Platform } from '../../types/filters';
 import { TAG_CATEGORIES } from '../../utils/tagCategories';
 import { strings } from '../../../../i18n/ptBR';
-import type { FilterFormProps } from './types';
+import type { FilterFormProps, GenreDropdownProps, PlatformEntry } from './types';
 import {
   Bar, Group, GroupLabel, PlatformTabs, PlatformTab,
   RamWrapper, RamInput, Divider, AdvancedBtn, AdvancedIcon, Badge,
@@ -13,7 +12,7 @@ import {
   SrOnly, ClearGenresBtn,
 } from './styles';
 
-const PLATFORMS: { value: Platform; label: ReactNode }[] = [
+const PLATFORMS: PlatformEntry[] = [
   { value: 'all', label: strings.platforms.all },
   { value: 'pc', label: <><Monitor size={14} aria-hidden="true" /> {strings.platforms.pc}</> },
   { value: 'browser', label: <><Globe size={14} aria-hidden="true" /> {strings.platforms.browser}</> },
@@ -26,12 +25,6 @@ function formatLabel(tag: string) {
     .split('-')
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(' ');
-}
-
-interface GenreDropdownProps {
-  selected: string[];
-  onChange: (genres: string[]) => void;
-  hasError: boolean;
 }
 
 function GenreDropdown({ selected, onChange, hasError }: GenreDropdownProps) {

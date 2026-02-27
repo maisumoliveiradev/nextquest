@@ -1,5 +1,16 @@
-import type { FormEvent } from "react";
+import type { FormEvent, ReactNode } from "react";
 import type { Platform } from "../../types/filters";
+
+export interface GenreDropdownProps {
+  selected: string[];
+  onChange: (genres: string[]) => void;
+  hasError: boolean;
+}
+
+export interface PlatformEntry {
+  value: Platform;
+  label: ReactNode;
+}
 
 export interface FilterFormProps {
   platform: Platform;

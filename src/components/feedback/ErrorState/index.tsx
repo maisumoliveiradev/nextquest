@@ -1,10 +1,7 @@
 import { AlertTriangle } from 'lucide-react';
 import { strings } from '../../../i18n/ptBR';
+import type { ErrorStateProps } from './types';
 import { Wrapper, Icon, Message, Hint } from '../styles';
-
-export interface ErrorStateProps {
-  message: string;
-}
 
 export function ErrorState({ message }: ErrorStateProps) {
   return (

@@ -2,19 +2,20 @@ import { Monitor, Globe, Star, ExternalLink } from 'lucide-react';
 import { parseRamRequirement } from '../../utils/parseRamRequirement';
 import { normalizePlatform } from '../../utils/normalizePlatform';
 import { strings } from '../../../../i18n/ptBR';
-import type { RecommendationCardProps } from './types';
+import type { RecommendationCardProps, PlatformIconProps } from './types';
+import type { GameDetails } from '../../types/game';
 import {
   Card, ThumbnailWrapper, Thumbnail, FeaturedBadge, GenrePill,
   Body, Title, Description, Meta, MetaItem, PlayBtn,
 } from './styles';
 
-function formatRam(game: import('../../types/game').GameDetails): string {
+function formatRam(game: GameDetails): string {
   const ram = parseRamRequirement(game);
   if (ram === null) return '—';
   return ram < 1 ? `${Math.round(ram * 1024)} MB` : `${ram} GB`;
 }
 
-function PlatformIcon({ platform }: { platform: string }) {
+function PlatformIcon({ platform }: PlatformIconProps) {
   const normalized = normalizePlatform(platform);
   if (normalized === 'pc') return <><Monitor size={13} aria-hidden="true" /> {strings.gameCard.platformPc}</>;
   if (normalized === 'browser') return <><Globe size={13} aria-hidden="true" /> {strings.gameCard.platformBrowser}</>;
