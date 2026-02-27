@@ -3,7 +3,10 @@ import { parseRamRequirement } from '../../utils/parseRamRequirement';
 import { normalizePlatform } from '../../utils/normalizePlatform';
 import { strings } from '../../../../i18n/ptBR';
 import type { RecommendationCardProps } from './types';
-import styles from './styles.module.css';
+import {
+  Card, ThumbnailWrapper, Thumbnail, FeaturedBadge, GenrePill,
+  Body, Title, Description, Meta, MetaItem, PlayBtn,
+} from './styles';
 
 function formatRam(game: import('../../types/game').GameDetails): string {
   const ram = parseRamRequirement(game);
@@ -20,54 +23,49 @@ function PlatformIcon({ platform }: { platform: string }) {
 
 export function RecommendationCard({ game, isFirst = false }: RecommendationCardProps) {
   return (
-    <article
-      className={`${styles.card} ${isFirst ? styles.cardFeatured : ''}`}
-      aria-label={game.title}
-    >
-      <div className={styles.thumbnailWrapper}>
-        <img
+    <Card $featured={isFirst} aria-label={game.title}>
+      <ThumbnailWrapper>
+        <Thumbnail
           src={game.thumbnail}
           alt={strings.gameCard.imgAlt(game.title)}
-          className={styles.thumbnail}
           loading="lazy"
         />
         {isFirst && (
-          <span className={styles.featuredBadge} aria-label={strings.gameCard.ariaFeatured}>
+          <FeaturedBadge aria-label={strings.gameCard.ariaFeatured}>
             <Star size={12} aria-hidden="true" />
             {strings.gameCard.featuredBadge}
-          </span>
+          </FeaturedBadge>
         )}
-        <span className={styles.genrePill}>{game.genre}</span>
-      </div>
+        <GenrePill>{game.genre}</GenrePill>
+      </ThumbnailWrapper>
 
-      <div className={styles.body}>
-        <h3 className={styles.title}>{game.title}</h3>
-        <p className={styles.description}>{game.short_description}</p>
+      <Body>
+        <Title>{game.title}</Title>
+        <Description>{game.short_description}</Description>
 
-        <dl className={styles.meta}>
-          <div className={styles.metaItem}>
+        <Meta>
+          <MetaItem>
             <dt>{strings.gameCard.metaPlatform}</dt>
             <dd><PlatformIcon platform={game.platform} /></dd>
-          </div>
-          <div className={styles.metaItem}>
+          </MetaItem>
+          <MetaItem>
             <dt>{strings.gameCard.metaRam}</dt>
             <dd>{formatRam(game)}</dd>
-          </div>
-          <div className={styles.metaItem}>
+          </MetaItem>
+          <MetaItem>
             <dt>{strings.gameCard.metaDev}</dt>
             <dd title={game.developer}>{game.developer}</dd>
-          </div>
-        </dl>
+          </MetaItem>
+        </Meta>
 
-        <a
+        <PlayBtn
           href={game.game_url}
           target="_blank"
           rel="noopener noreferrer"
-          className={styles.playBtn}
         >
           {strings.gameCard.playBtn} <ExternalLink size={14} aria-hidden="true" />
-        </a>
-      </div>
-    </article>
+        </PlayBtn>
+      </Body>
+    </Card>
   );
 }
