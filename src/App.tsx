@@ -188,10 +188,13 @@ export default function App() {
             <section aria-label={strings.app.ariaResults}>
               {/* Um único jogo: exibe centralizado + botões de ação */}
               {games.length === 1 ? (
-                <div className={styles.singleResult}>
-                  <GameCard key={games[0].id} game={games[0]} isFirst />
+                <>
+                  <div className={styles.singleResult}>
+                    <GameCard key={games[0].id} game={games[0]} isFirst />
+                  </div>
 
-                  {hasMore && (
+                  {/* Barra fixa no rodapé — evita layout shift ao trocar de jogo */}
+                  {hasMore ? (
                     <div className={styles.singleActions}>
                       <button
                         type="button"
@@ -209,14 +212,12 @@ export default function App() {
                         {strings.results.showMore}
                       </button>
                     </div>
-                  )}
-
-                  {!hasMore && (
+                  ) : (
                     <p className={styles.endMessage}>
                       {strings.results.endSingular(games.length)}
                     </p>
                   )}
-                </div>
+                </>
               ) : (
                 /* Múltiplos jogos: grid com scroll infinito */
                 <>
