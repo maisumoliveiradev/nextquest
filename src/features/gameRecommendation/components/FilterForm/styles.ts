@@ -201,6 +201,18 @@ export const Spacer = styled.span`
   }
 `;
 
+export const BtnGroup = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+
+  @media (max-width: 640px) {
+    width: 100%;
+    flex-direction: column;
+  }
+`;
+
 export const SubmitBtn = styled.button`
   display: flex;
   align-items: center;
@@ -217,7 +229,6 @@ export const SubmitBtn = styled.button`
   transition:
     background 0.15s,
     transform 0.1s;
-  margin-top: 1rem;
 
   &:hover:not(:disabled) {
     background: var(--accent-hover);
@@ -228,6 +239,36 @@ export const SubmitBtn = styled.button`
     opacity: 0.65;
     cursor: not-allowed;
     transform: none;
+  }
+
+  @media (max-width: 640px) {
+    width: 100%;
+    justify-content: center;
+  }
+`;
+
+export const ResetBtn = styled.button`
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    border-color 0.15s,
+    color 0.15s,
+    transform 0.1s;
+
+  &:hover {
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+    transform: translateY(-1px);
   }
 
   @media (max-width: 640px) {

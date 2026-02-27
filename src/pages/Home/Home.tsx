@@ -39,7 +39,7 @@ export function Home() {
   const [errors, setErrors] = useState<ValidationErrors>({});
   const [touched, setTouched] = useState(false);
 
-  const { status, games, error, hasMore, recommend, swapRandom, loadNext, showAll } =
+  const { status, games, error, hasMore, recommend, swapRandom, loadNext, showAll, reset } =
     useGameRecommendation();
 
   const selectedGenres = useMemo(
@@ -80,6 +80,16 @@ export function Home() {
     recommend({ genres: selectedTags, platform, ramGB: parseFloat(ram) });
   }
 
+  function handleReset() {
+    setSelectedTags([]);
+    setPlatform('all');
+    setRam('');
+    setAdvancedOpen(false);
+    setErrors({});
+    setTouched(false);
+    reset();
+  }
+
   return (
     <AppShell>
       <FilterForm
@@ -89,12 +99,14 @@ export function Home() {
         advancedOpen={advancedOpen}
         activeTagCount={selectedTags.filter((t) => !GENRE_TAGS.has(t)).length}
         isLoading={status === 'loading'}
+        hasResults={status !== 'idle'}
         errors={errors}
         onPlatformChange={setPlatform}
         onRamChange={handleRamChange}
         onGenresChange={handleGenresChange}
         onAdvancedToggle={() => setAdvancedOpen((o) => !o)}
         onSubmit={handleSubmit}
+        onReset={handleReset}
       />
 
       <Main>

@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Monitor, Globe, Gamepad2, TriangleAlert } from 'lucide-react';
+import { Monitor, Globe, Gamepad2, TriangleAlert, RotateCcw } from 'lucide-react';
 import { TAG_CATEGORIES } from '../../utils/tagCategories';
 import { strings } from '../../../../i18n/ptBR';
 import type { FilterFormProps, GenreDropdownProps, PlatformEntry } from './types';
 import {
   Bar, Group, GroupLabel, PlatformTabs, PlatformTab,
   RamWrapper, RamInput, Divider, AdvancedBtn, AdvancedIcon, Badge,
-  FieldError, FieldErrorHidden, SubmitBtn, Spinner,
+  FieldError, FieldErrorHidden, BtnGroup, SubmitBtn, ResetBtn, Spinner,
   GenreDropdownWrapper, GenreDropdownTrigger, GenreDropdownLabel,
   Chevron, GenreBadge, GenreDropdownMenu, GenreOption, GenreCheckmark,
   SrOnly, ClearGenresBtn,
@@ -144,12 +144,14 @@ export function FilterForm({
   advancedOpen,
   activeTagCount,
   isLoading,
+  hasResults,
   errors,
   onPlatformChange,
   onRamChange,
   onGenresChange,
   onAdvancedToggle,
   onSubmit,
+  onReset,
 }: FilterFormProps) {
   return (
     <Bar
@@ -252,23 +254,32 @@ export function FilterForm({
         )}
       </AdvancedBtn>
 
-      <SubmitBtn
-        type="submit"
-        disabled={isLoading}
-        aria-busy={isLoading}
-      >
-        {isLoading ? (
-          <>
-            <Spinner aria-hidden="true" />
-            {strings.filterBar.submitting}
-          </>
-        ) : (
-          <>
-            <Gamepad2 size={16} aria-hidden="true" />
-            {strings.filterBar.submit}
-          </>
+      <BtnGroup>
+        <SubmitBtn
+          type="submit"
+          disabled={isLoading}
+          aria-busy={isLoading}
+        >
+          {isLoading ? (
+            <>
+              <Spinner aria-hidden="true" />
+              {strings.filterBar.submitting}
+            </>
+          ) : (
+            <>
+              <Gamepad2 size={16} aria-hidden="true" />
+              {strings.filterBar.submit}
+            </>
+          )}
+        </SubmitBtn>
+
+        {hasResults && (
+          <ResetBtn type="button" onClick={onReset}>
+            <RotateCcw size={14} aria-hidden="true" />
+            {strings.filterBar.reset}
+          </ResetBtn>
         )}
-      </SubmitBtn>
+      </BtnGroup>
     </Bar>
   );
 }

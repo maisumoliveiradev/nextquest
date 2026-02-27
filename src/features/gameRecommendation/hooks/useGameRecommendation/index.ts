@@ -122,6 +122,14 @@ export function useGameRecommendation(): UseGameRecommendationReturn {
     setHasMore(false);
   }, []);
 
+  const reset = useCallback(() => {
+    poolRef.current = [];
+    setStatus("idle");
+    setGames([]);
+    setError(null);
+    setHasMore(false);
+  }, []);
+
   return {
     status,
     games,
@@ -131,5 +139,6 @@ export function useGameRecommendation(): UseGameRecommendationReturn {
     swapRandom,
     loadNext,
     showAll,
+    reset,
   };
 }

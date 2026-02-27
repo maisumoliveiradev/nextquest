@@ -19,10 +19,12 @@ export interface FilterFormProps {
   advancedOpen: boolean;
   activeTagCount: number;
   isLoading: boolean;
+  hasResults: boolean;
   errors: { genres?: string; ram?: string };
   onPlatformChange: (p: Platform) => void;
   onRamChange: (v: string) => void;
   onGenresChange: (genres: string[]) => void;
   onAdvancedToggle: () => void;
   onSubmit: (e: FormEvent) => void;
+  onReset: () => void;
 }

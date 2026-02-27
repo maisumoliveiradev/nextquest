@@ -10,4 +10,5 @@ export interface UseGameRecommendationReturn {
   swapRandom: () => void;
   loadNext: () => void;
   showAll: () => void;
+  reset: () => void;
 }

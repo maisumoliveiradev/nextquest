@@ -47,6 +47,7 @@
     ariaFiltersActive: (n: number) => `${n} filtros ativos`,
     submit: "Recomendar",
     submitting: "Buscando…",
+    reset: "Nova busca",
   },
 
   platforms: {
