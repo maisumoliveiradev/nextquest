@@ -1,0 +1,174 @@
+.idlePrompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 360px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 34ch;
+  margin: 0 auto;
+}
+
+.idleIcon {
+  color: var(--text-muted);
+  animation: float 3s ease-in-out infinite;
+}
+
+.idleIconDesktop {
+  display: inline;
+}
+
+.idleIconMobile {
+  display: none;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.gameGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(256px, 1fr));
+  gap: 1.25rem;
+}
+
+.singleResult {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+  padding-bottom: 120px;
+}
+
+.singleActions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem 1.1rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+  z-index: 8;
+}
+
+.btnRandom {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    opacity 0.15s,
+    transform 0.1s;
+  width: 100%;
+  max-width: 520px;
+  justify-content: center;
+}
+
+.btnRandom:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.btnRandom:active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.btnShowMore {
+  background: none;
+  border: none;
+  padding: 0.3rem 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.15s;
+  text-align: center;
+}
+
+.btnShowMore:hover {
+  color: var(--accent);
+}
+
+.endMessage {
+  text-align: center;
+  padding: 1.5rem 0 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.scrollSentinel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 0 1rem;
+  min-height: 60px;
+}
+
+.loadingMore {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .gameGrid {
+    gap: 0.85rem;
+  }
+
+  .idlePrompt {
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .idleIconDesktop {
+    display: none;
+  }
+
+  .idleIconMobile {
+    display: inline;
+  }
+}

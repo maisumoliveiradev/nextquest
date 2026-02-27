@@ -1,168 +1,136 @@
-# 🎮 Game Recommender
+﻿# NextQuest
 
-Ferramenta web que recomenda **1 jogo gratuito aleatório** com base em preferências de gênero, plataforma e RAM disponível. Dados fornecidos pela [FreeToGame API](https://www.freetogame.com/api-doc).
-
----
-
-## 🚀 Como rodar localmente
-
-### Pré-requisitos
-
-- Node.js 18+
-- npm 9+
-
-### Passos
-
-```bash
-# 1. Clone ou extraia o projeto
-cd game-recommender-app
-
-# 2. Instale as dependências
-npm install
-
-# 3. Inicie o servidor de desenvolvimento
-npm run dev
-```
-
-Acesse `http://localhost:5173` no navegador.
-
-> **Nota sobre CORS:** Em desenvolvimento, o Vite faz proxy de todas as requisições `/api/*` para `https://www.freetogame.com`, evitando erros de CORS nativamente. Nenhuma configuração extra é necessária.
-
-### Build para produção
-
-```bash
-npm run build
-npm run preview
-```
-
-> ⚠️ **CORS em produção:** O proxy do Vite funciona apenas em dev. Para deploy, você precisará de um backend proxy (ex: Cloudflare Worker, Netlify Function ou servidor Express) que repassa as chamadas para a FreeToGame API.
+**NextQuest** é um recomendador de jogos gratuitos (F2P) filtrado pelo hardware do usuário. Utiliza a [FreeToGame API](https://www.freetogame.com) para buscar e recomendar jogos compatíveis com a RAM disponível.
 
 ---
 
-## 🏗️ Arquitetura de pastas
+## Tecnologias
+
+| Camada | Tech |
+|---|---|
+| UI | React 18 + TypeScript |
+| Build | Vite |
+| Estilos | CSS Modules |
+| HTTP / Async | fetch nativo + `@tanstack/react-query` |
+| Ícones | lucide-react |
+
+---
+
+## Arquitetura
+
+O projeto segue uma arquitetura **feature-first com separação por camadas**:
 
 ```
 src/
-├── types/
-│   └── game.ts               # Contratos TypeScript (GameListItem, GameDetails, etc.)
-├── services/
-│   └── api.ts                # Funções puras de I/O: fetchGamesList, fetchGameDetails,
-│                             # fetchWithConcurrencyLimit
-├── utils/
-│   └── gameUtils.ts          # Lógica de negócio pura sem React:
-│                             # parseRamRequirement, filterByRam, pickRandom,
-│                             # deduplicateById, excludeById, AVAILABLE_GENRES
-├── hooks/
-│   └── useGameRecommendation.ts  # Orquestra React Query + utilitários,
-│                                 # expõe estado limpo (status, game, error)
-│                                 # + recommend() + recommendAnother()
-├── components/
-│   ├── FilterForm/           # Form com multi-select de gêneros, plataforma, RAM
-│   ├── RecommendationCard/   # Card com thumbnail, metadados e ações
-│   └── States/               # LoadingState, ErrorState, EmptyState
-├── App.tsx                   # Wire-up: conecta hook → FilterForm → RecommendationCard
-├── App.module.css            # Layout principal (header, grid, footer)
-└── main.tsx                  # React root + QueryClientProvider
+  app/               # Bootstrap, providers, roteamento
+  components/
+    feedback/        # Estados genéricos de UI (Loading, Error, Empty)
+    layout/          # AppShell (header + footer + wrapper)
+    ui/              # Componentes atômicos reutilizáveis (futuro)
+  features/
+    gameRecommendation/
+      api/           # Integração com FreeToGame API
+      components/    # Componentes de domínio (FilterForm, ResultPanel…)
+      hooks/         # Hook principal de estado e lógica de recomendação
+      types/         # Tipos e interfaces do domínio (game.ts, filters.ts)
+      utils/         # Funções puras de transformação e filtro
+  pages/
+    Home/            # Orquestra layout + consumo do hook
+  services/
+    http/            # Infraestrutura HTTP (cliente, concorrência)
+  shared/
+    constants/       # Constantes globais (PAGE_SIZE, BATCH_SIZE…)
+    hooks/           # Hooks utilitários genéricos (useIntersectionObserver)
+    utils/           # Funções auxiliares sem domínio (pickRandom, arrayUtils)
+  i18n/              # Strings localizadas (pt-BR)
 ```
 
-**Regras de responsabilidade:**
+### Responsabilidades por camada
 
-- `types/` — apenas interfaces/tipos, zero lógica
-- `services/` — apenas chamadas HTTP, sem transformação de negócio
-- `utils/` — funções puras e testáveis (sem React, sem efeitos colaterais)
-- `hooks/` — orquestra React Query + utils, expõe estado limpo para a UI
-- `components/` — apenas apresentação e interação, zero lógica de negócio no JSX
+| Camada | Responsabilidade | Proibido |
+|---|---|---|
+| `components/*`, `pages/*`, `features/*/components` | UI pura, renderização | Lógica de negócio, HTTP |
+| `features/*/utils` | Transformação e filtragem de dados | Efeitos colaterais, IO |
+| `features/*/api` | Chamadas à API externa | Regra de negócio |
+| `services/http` | Infraestrutura HTTP (fetch, concorrência) | Qualquer lógica de domínio |
+| `shared/*` | Utilitários genéricos sem contexto de domínio | Importar de `features/` |
 
----
+### Padrão interno de componente
 
-## ⚙️ Escolhas técnicas
-
-### React Query (TanStack Query) — `useMutation`
-
-Optou-se por `useMutation` em vez de `useQuery` pois a busca é **disparada pelo usuário** (submit do formulário), não automática. Isso dá controle explícito sobre quando buscar e evita re-fetches indesejados.
-
-### CSS Modules
-
-Escopo de estilos por componente sem dependências externas, compilação zero-runtime, ótima performance e autocomplete no TypeScript via `*.module.css`.
-
-### Design tokens via CSS custom properties
-
-Todas as cores, raios e sombras são definidos em `:root` em `index.css`, com suporte automático a **modo claro/escuro** via `@media (prefers-color-scheme: light)`.
-
-### Proxy Vite para CORS
-
-Em vez de adicionar um prefixo CORS proxy público (ex: `cors-anywhere`), o `vite.config.ts` configura um proxy local que redireciona `/api/*` → `https://www.freetogame.com`. Limpo, zero latência extra e sem dependência de terceiros no dev.
+```
+NomeDoComponente/
+  index.ts              # Re-exporta o componente e seus tipos
+  NomeDoComponente.tsx  # JSX puro, sem lógica de negócio
+  styles.module.css     # Estilos escopados (CSS Modules)
+  types.ts              # Props e interfaces locais
+  hooks.ts              # (opcional) Hook isolável do componente
+```
 
 ---
 
-## 🧠 Lógica de RAM — decisões de design
+## Fluxo de recomendação
 
-### Fluxo completo
+```
+Usuário preenche filtros (gênero, RAM, plataforma)
+  → Home.tsx valida formulário
+    → useGameRecommendation.recommend(filters)
+      → findCandidates():
+          1. fetchGamesFilter() ou fetchGamesList() (todos os gêneros)
+          2. Embaralha e limita a MAX_DETAIL_CANDIDATES (48) candidatos
+          3. fetchGameDetails() em paralelo — limite de 5 conexões simultâneas
+          4. filterGamesByRam() — exclui jogos com RAM mínima > disponível
+             Jogos sem informação de RAM são INCLUÍDOS (ausente = não bloqueante)
+          5. Ordena por RAM decrescente (maior RAM = mais exigente = exibido primeiro)
+      → Exibe 1 jogo (PAGE_SIZE = 1)
+      → Pool restante disponível para swapRandom() e loadNext() (BATCH_SIZE = 6)
+```
 
-1. Faz **uma única request** ao endpoint `/filter?tag=mmorpg.shooter&platform=pc`
-   - API aceita múltiplos gêneros separados por `.` — elimina N chamadas paralelas
-2. Embaralha e **limita a 20 candidatos** (`MAX_DETAIL_CANDIDATES` em `gameUtils.ts`)
-3. Busca detalhes de cada candidato com **concorrência limitada a 5** simultâneos
-   - Rate limit da API: 10 req/s — nossa concorrência=5 mantém margem segura
-4. Parseia `minimum_system_requirements.memory` com regex (`GB` e `MB`)
-5. Filtra: `ramMinima <= ramInformada`
-6. Exibe 1 aleatório; os demais ficam em pool para "Recomendar outro"
+### Controle de concorrência
 
-### Estratégia para jogos sem requisito de RAM
+Chamadas de detalhe são limitadas a **5 requisições paralelas** via `fetchWithConcurrencyLimit` em `services/http/client.ts`. Adicionalmente, apenas os **48 primeiros candidatos** são analisados — isso evita excesso de requisições e mantém tempo de resposta aceitável.
 
-Jogos que **não possuem `minimum_system_requirements.memory`** são **incluídos** como candidatos.
+### Regra para RAM ausente
 
-**Justificativa:** Jogos de navegador não requerem instalação (qualquer hardware os roda). Jogos PC sem ficha técnica preenchida são casos raros — excluí-los penalizaria sem razão. O card exibe `—` no campo RAM mínima, informando o usuário.
-
-> Para mudar para "excluir jogos sem info de RAM", troque `return true` por `return false` no `filterByRam` em `utils/gameUtils.ts`.
-
-### Limite de candidatos
-
-O limite de 20 candidatos balanceia qualidade vs. performance. Com 5 chamadas simultâneas, o tempo médio de resposta é 1–3s. Ajuste `MAX_DETAIL_CANDIDATES` conforme necessário.
-
----
-
-## 📋 Validações do formulário
-
-| Campo      | Regra                                       |
-| ---------- | ------------------------------------------- |
-| Gêneros    | Obrigatório — ao menos 1 selecionado        |
-| RAM        | Obrigatório, número positivo, máximo 512 GB |
-| Plataforma | Seleção única com default "PC + Navegador"  |
-
-Validação ocorre no submit e em tempo real após o primeiro submit tentado (padrão "touched" para evitar ruído no primeiro render).
+Se o jogo não tem campo `memory` em `minimum_system_requirements`, ele é **incluído** como candidato (trata como compatível). Decisão conservadora: melhor recomendar um jogo sem informação do que descartar potencialmente válidos.
 
 ---
 
-## 🎯 Funcionalidades
+## Decisões de projeto
 
-- ✅ Multi-select de gêneros com tags clicáveis (toggle)
-- ✅ Seleção de plataforma (PC / Navegador / Ambos)
-- ✅ Input de RAM com validação
-- ✅ Estados: loading · erro · sem resultados · sucesso
-- ✅ Card de recomendação com thumbnail, gênero, plataforma, RAM mínima, descrição
-- ✅ Botão "Recomendar outro" — reutiliza a lista filtrada (sem nova chamada à API)
-- ✅ Esgotamento de sugestões: aviso quando não há mais candidatos
-- ✅ Responsivo (mobile-first, grid colapsando em tela pequena)
-- ✅ Acessibilidade: `aria-live`, `role="alert"`, `aria-checked`, `aria-busy`
-- ✅ Suporte a modo escuro/claro via CSS custom properties
+### CSS Modules em vez de styled-components
 
----
+A especificação prevê `styles.ts` com styled-components. Optou-se por manter **CSS Modules** (`styles.module.css`) porque:
 
-## ⚠️ Limitações conhecidas
+- O projeto já utilizava CSS Modules de forma consistente
+- Mudar exigiria nova dependência + reescrita completa de todos os estilos
+- CSS Modules oferecem o mesmo benefício de escopo por componente
+- Risco de regressão visual sem testes automatizados de UI
 
-1. **CORS em produção:** O proxy Vite é só pra dev. Para produção, é necessário um backend intermediário.
-2. **Limite de candidatos:** Com gêneros de poucos jogos + RAM muito baixa, pode não encontrar nenhum resultado. Amplie `MAX_DETAIL_CANDIDATES` ao custo de mais tempo de resposta.
-3. **API sem chave:** A FreeToGame API é pública, mas pode ter rate limiting ou instabilidade eventual.
-4. **Dados desatualizados:** A API não garante que todos os jogos ainda estão disponíveis.
+### Sem React Router
+
+Não há `react-router-dom` instalado. `src/app/routes.tsx` existe para respeitar a estrutura prevista, mas renderiza `<Home />` diretamente. Quando houver mais páginas, basta substituir o conteúdo de `routes.tsx` pela configuração de rotas.
+
+### Dead code removido
+
+`src/components/FilterForm/` e `src/components/RecommendationCard/` nunca foram importados pelo `App.tsx` ativo. Foram deletados para evitar confusão.
 
 ---
 
-## 🛠️ Scripts disponíveis
+## Scripts
 
 ```bash
-npm run dev      # Servidor de desenvolvimento com HMR
-npm run build    # Build de produção (TypeScript + Vite)
-npm run preview  # Serve o build de produção localmente
-npm run lint     # ESLint
+pnpm dev      # Servidor de desenvolvimento
+pnpm build    # Compilação TypeScript + build de producao
+pnpm lint     # ESLint
 ```
+
+---
+
+## Possíveis melhorias futuras
+
+- **React Router** — adicionar `react-router-dom` e populer `routes.tsx` com rotas reais
+- **Testes** — Jest + Testing Library para hooks e funções utilitárias
+- **Skeleton loading** — substituir `LoadingState` por esqueletos por card
+- **Cache de detalhes** — usar `useQuery` em vez de `useMutation` para cachear dados individuais
+- **i18n real** — migrar `ptBR.ts` para `i18next` (multi-idioma)
+- **Componentes UI atômicos** — popular `components/ui/` com `Button`, `Input`, `Card`
