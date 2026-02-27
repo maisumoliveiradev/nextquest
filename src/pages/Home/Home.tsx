@@ -8,7 +8,7 @@ import { TAG_CATEGORIES } from '../../features/gameRecommendation/utils/tagCateg
 import { strings } from '../../i18n/ptBR';
 import type { Platform } from '../../features/gameRecommendation/types/filters';
 import type { ValidationErrors } from './types';
-import styles from './styles.module.css';
+import { Content, ResultArea } from './styles';
 
 const GENRE_TAGS = new Set(TAG_CATEGORIES['Gênero']);
 
@@ -97,9 +97,7 @@ export function Home() {
         onSubmit={handleSubmit}
       />
 
-      <div
-        className={`${styles.content} ${advancedOpen ? styles.contentWithSidebar : ''}`}
-      >
+      <Content $withSidebar={advancedOpen}>
         {advancedOpen && (
           <AdvancedFilters
             selectedTags={selectedTags}
@@ -108,8 +106,7 @@ export function Home() {
           />
         )}
 
-        <main
-          className={styles.resultArea}
+        <ResultArea
           aria-live="polite"
           aria-label={strings.app.ariaMain}
         >
@@ -123,8 +120,8 @@ export function Home() {
             loadNext={loadNext}
             showAll={showAll}
           />
-        </main>
-      </div>
+        </ResultArea>
+      </Content>
     </AppShell>
   );
 }
