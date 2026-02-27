@@ -39,7 +39,7 @@ export function Home() {
   const [errors, setErrors] = useState<ValidationErrors>({});
   const [touched, setTouched] = useState(false);
 
-  const { status, games, error, hasMore, recommend, swapRandom, loadNext } =
+  const { status, games, error, hasMore, recommend, swapRandom, loadNext, showAll } =
     useGameRecommendation();
 
   const selectedGenres = useMemo(
@@ -121,6 +121,7 @@ export function Home() {
             advancedOpen={advancedOpen}
             swapRandom={swapRandom}
             loadNext={loadNext}
+            showAll={showAll}
           />
         </main>
       </div>
