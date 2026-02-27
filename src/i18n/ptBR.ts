@@ -1,6 +1,4 @@
-﻿
-
-export const strings = {
+﻿export const strings = {
   app: {
     title: "NextQuest",
     subtitle: "Jogos gratuitos filtrados pelo seu hardware",
