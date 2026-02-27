@@ -6,30 +6,20 @@ import {
   fetchGamesList,
   fetchGameDetails,
   fetchWithConcurrencyLimit,
-} from "../api";
+} from "../../api";
 import {
   filterGamesByRam,
   parseRamRequirement,
   TAG_CATEGORIES,
-} from "../utils";
+} from "../../utils";
 import {
   MAX_DETAIL_CANDIDATES,
   PAGE_SIZE,
   BATCH_SIZE,
-} from "../../../shared/constants";
-import type { GameDetails, RecommendationStatus } from "../types/game";
-import type { GameFilters } from "../types/filters";
-
-export interface UseGameRecommendationReturn {
-  status: RecommendationStatus;
-  games: GameDetails[];
-  error: string | null;
-  hasMore: boolean;
-  recommend: (filters: GameFilters) => void;
-  swapRandom: () => void;
-  loadNext: () => void;
-  showAll: () => void;
-}
+} from "../../../../shared/constants";
+import type { GameDetails, RecommendationStatus } from "../../types/game";
+import type { GameFilters } from "../../types/filters";
+import type { UseGameRecommendationReturn } from "./types";
 
 async function findCandidates(filters: GameFilters): Promise<GameDetails[]> {
   const { genres, platform, ramGB } = filters;
