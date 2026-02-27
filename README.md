@@ -1,6 +1,39 @@
 ﻿# NextQuest
 
-**NextQuest** é um recomendador de jogos gratuitos (F2P) filtrado pelo hardware do usuário. Utiliza a [FreeToGame API](https://www.freetogame.com) para buscar e recomendar jogos compatíveis com a RAM disponível.
+**NextQuest** é um recomendador de jogos gratuitos (F2P) para o seu hardware. Informe seus gêneros favoritos, plataforma e RAM disponível — o app busca, filtra e recomenda jogos compatíveis usando a [FreeToGame API](https://www.freetogame.com).
+
+## Como rodar
+
+### Pré-requisitos
+
+- [Node.js](https://nodejs.org) ≥ 18
+- [pnpm](https://pnpm.io) ≥ 8 (`npm i -g pnpm`)
+
+### Instalação e execução
+
+```bash
+# Clone o repositório
+git clone <url-do-repo>
+cd game-recommender-app
+
+# Instale as dependências
+pnpm install
+
+# Inicie o servidor de desenvolvimento
+pnpm dev
+```
+
+Acesse **http://localhost:5173** no navegador.
+
+### Outros comandos
+
+```bash
+pnpm build       # build de produção (dist/)
+pnpm preview     # preview do build de produção
+pnpm tsc --noEmit  # checagem de tipos TypeScript
+```
+
+---
 
 ---
 
