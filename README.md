@@ -39,13 +39,13 @@ pnpm tsc --noEmit  # checagem de tipos TypeScript
 
 ## Tecnologias
 
-| Camada | Tech |
-|---|---|
-| UI | React 18 + TypeScript |
-| Build | Vite |
-| Estilos | CSS Modules |
+| Camada       | Tech                                   |
+| ------------ | -------------------------------------- |
+| UI           | React 18 + TypeScript                  |
+| Build        | Vite                                   |
+| Estilos      | CSS Modules                            |
 | HTTP / Async | fetch nativo + `@tanstack/react-query` |
-| Ícones | lucide-react |
+| Ícones       | lucide-react                           |
 
 ---
 
@@ -80,13 +80,13 @@ src/
 
 ### Responsabilidades por camada
 
-| Camada | Responsabilidade | Proibido |
-|---|---|---|
-| `components/*`, `pages/*`, `features/*/components` | UI pura, renderização | Lógica de negócio, HTTP |
-| `features/*/utils` | Transformação e filtragem de dados | Efeitos colaterais, IO |
-| `features/*/api` | Chamadas à API externa | Regra de negócio |
-| `services/http` | Infraestrutura HTTP (fetch, concorrência) | Qualquer lógica de domínio |
-| `shared/*` | Utilitários genéricos sem contexto de domínio | Importar de `features/` |
+| Camada                                             | Responsabilidade                              | Proibido                   |
+| -------------------------------------------------- | --------------------------------------------- | -------------------------- |
+| `components/*`, `pages/*`, `features/*/components` | UI pura, renderização                         | Lógica de negócio, HTTP    |
+| `features/*/utils`                                 | Transformação e filtragem de dados            | Efeitos colaterais, IO     |
+| `features/*/api`                                   | Chamadas à API externa                        | Regra de negócio           |
+| `services/http`                                    | Infraestrutura HTTP (fetch, concorrência)     | Qualquer lógica de domínio |
+| `shared/*`                                         | Utilitários genéricos sem contexto de domínio | Importar de `features/`    |
 
 ### Padrão interno de componente
 
