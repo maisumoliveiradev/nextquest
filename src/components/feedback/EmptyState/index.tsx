@@ -1,18 +1,18 @@
 import { Gamepad2 } from 'lucide-react';
 import { strings } from '../../../i18n/ptBR';
-import styles from '../styles.module.css';
+import { Wrapper, Icon, Message, Hint, TipsList } from '../styles';
 
 export function EmptyState() {
   return (
-    <div className={styles.wrapper} role="status" aria-live="polite">
-      <Gamepad2 className={styles.icon} size={48} strokeWidth={1.5} aria-hidden="true" />
-      <p className={styles.message}>{strings.states.empty.message}</p>
-      <p className={styles.hint}>{strings.states.empty.hint}</p>
-      <ul className={styles.tips}>
+    <Wrapper role="status" aria-live="polite">
+      <Icon as={Gamepad2} size={48} strokeWidth={1.5} aria-hidden="true" />
+      <Message>{strings.states.empty.message}</Message>
+      <Hint>{strings.states.empty.hint}</Hint>
+      <TipsList>
         {strings.states.empty.tips.map((tip) => (
           <li key={tip}>{tip}</li>
         ))}
-      </ul>
-    </div>
+      </TipsList>
+    </Wrapper>
   );
 }

@@ -1,16 +1,16 @@
 import { strings } from '../../../i18n/ptBR';
-import styles from '../styles.module.css';
+import { Wrapper, LoadingPulse, Message, Hint } from '../styles';
 
 export function LoadingState() {
   return (
-    <div className={styles.wrapper} role="status" aria-live="polite">
-      <div className={styles.loadingPulse} aria-hidden="true">
+    <Wrapper role="status" aria-live="polite">
+      <LoadingPulse aria-hidden="true">
         <span />
         <span />
         <span />
-      </div>
-      <p className={styles.message}>{strings.states.loading.message}</p>
-      <p className={styles.hint}>{strings.states.loading.hint}</p>
-    </div>
+      </LoadingPulse>
+      <Message>{strings.states.loading.message}</Message>
+      <Hint>{strings.states.loading.hint}</Hint>
+    </Wrapper>
   );
 }
