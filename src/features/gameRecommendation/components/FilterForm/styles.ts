@@ -202,14 +202,14 @@ export const Spacer = styled.span`
 `;
 
 export const BtnGroup = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  position: relative;
   margin-top: 1rem;
 
   @media (max-width: 640px) {
     width: 100%;
+    display: flex;
     flex-direction: column;
+    gap: 0.5rem;
   }
 `;
 
@@ -260,18 +260,22 @@ export const ResetBtn = styled.button`
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  position: absolute;
+  left: calc(100% + 0.5rem);
+  top: 50%;
+  transform: translateY(-50%);
   transition:
     border-color 0.15s,
-    color 0.15s,
-    transform 0.1s;
+    color 0.15s;
 
   &:hover {
     border-color: var(--text-secondary);
     color: var(--text-primary);
-    transform: translateY(-1px);
   }
 
   @media (max-width: 640px) {
+    position: static;
+    transform: none;
     width: 100%;
     justify-content: center;
   }
