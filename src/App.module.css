@@ -115,7 +115,7 @@
   }
 }
 
-/* ── Game grid (8 cards por página, infinite scroll) ───────────────────────── */
+/* ── Game grid (8 cards por página) ─────────────────────────────────────────── */
 
 .gameGrid {
   display: grid;
@@ -123,51 +123,72 @@
   gap: 1.25rem;
 }
 
-/* Sentinel invisível — aciona o IntersectionObserver */
-.sentinel {
-  height: 64px;
+/* ── Visão de jogo único ─────────────────────────────────────────────────────── */
+
+.singleResult {
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.5rem;
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.singleActions {
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+/* Botão "🎲 Sortear outro jogo" */
+.btnRandom {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    opacity 0.15s,
+    transform 0.1s;
+  width: 100%;
   justify-content: center;
-  margin-top: 1.5rem;
 }
 
-/* Mini loading (aparece enquanto loadMore busca do pool) */
-.loadingMore {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
+.btnRandom:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.btnRandom:active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Botão "Ver mais jogos disponíveis..." */
+.btnShowMore {
+  background: none;
+  border: none;
+  padding: 0.3rem 0.5rem;
   color: var(--text-muted);
-  font-size: 0.85rem;
-  font-weight: 500;
-  animation: fadeIn 0.2s ease;
+  font-size: 0.82rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.15s;
+  text-align: center;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.miniSpinner {
-  display: inline-block;
-  width: 1rem;
-  height: 1rem;
-  border: 2px solid var(--border);
-  border-top-color: var(--accent);
-  border-radius: 50%;
-  animation: spin 0.7s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+.btnShowMore:hover {
+  color: var(--accent);
 }
 
 /* Mensagem ao esgotar todos os resultados */
@@ -176,6 +197,41 @@
   padding: 1.5rem 0 0.5rem;
   color: var(--text-muted);
   font-size: 0.82rem;
+}
+
+/* ── Infinite scroll sentinel & spinner ────────────────────────────────────── */
+
+.scrollSentinel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 0 1rem;
+  min-height: 60px;
+}
+
+.loadingMore {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ── Footer ────────────────────────────────────────────────────────────────── */

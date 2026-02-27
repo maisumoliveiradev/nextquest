@@ -49,28 +49,36 @@ export default function App() {
   const [touched, setTouched] = useState(false);
 
   // ── Recommendation state ───────────────────────────────────────────────────
-  const { status, games, error, hasMore, isLoadingMore, recommend, loadMore } =
+  const { status, games, error, hasMore, recommend, swapRandom, loadNext } =
     useGameRecommendation();
 
-  // ── Infinite scroll (IntersectionObserver no sentinel no fim da lista) ─────
+  // ── Infinite scroll ───────────────────────────────────────────────────────
+  const [loadingMore, setLoadingMore] = useState(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
-  const handleIntersect = useCallback(
-    (entries: IntersectionObserverEntry[]) => {
-      if (entries[0].isIntersecting && hasMore && !isLoadingMore) {
-        loadMore();
-      }
-    },
-    [hasMore, isLoadingMore, loadMore],
-  );
+  const handleLoadNext = useCallback(() => {
+    if (!hasMore || loadingMore) return;
+    setLoadingMore(true);
+    setTimeout(() => {
+      loadNext();
+      setLoadingMore(false);
+    }, 400);
+  }, [hasMore, loadingMore, loadNext]);
 
   useEffect(() => {
     const el = sentinelRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(handleIntersect, { threshold: 0.1 });
+    if (!el || games.length <= 1) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) handleLoadNext();
+      },
+      { rootMargin: '200px' },
+    );
+
     observer.observe(el);
     return () => observer.disconnect();
-  }, [handleIntersect]);
+  }, [games.length, handleLoadNext]);
 
   // ── Handlers ──────────────────────────────────────────────────────────────
 
@@ -112,6 +120,7 @@ export default function App() {
       return;
     }
 
+    setAdvancedOpen(false);
     recommend({ genres: selectedTags, platform, ramGB: parseFloat(ram) });
   }
 
@@ -177,28 +186,64 @@ export default function App() {
           {status === 'empty' && <EmptyState />}
           {status === 'success' && games.length > 0 && (
             <section aria-label={strings.app.ariaResults}>
-              <div className={styles.gameGrid}>
-                {games.map((game, i) => (
-                  <GameCard key={game.id} game={game} isFirst={i === 0} />
-                ))}
-              </div>
+              {/* Um único jogo: exibe centralizado + botões de ação */}
+              {games.length === 1 ? (
+                <div className={styles.singleResult}>
+                  <GameCard key={games[0].id} game={games[0]} isFirst />
 
-              {/* Sentinel para IntersectionObserver + mini loading */}
-              <div ref={sentinelRef} className={styles.sentinel} aria-hidden="true">
-                {isLoadingMore && (
-                  <span className={styles.loadingMore}>
-                    <span className={styles.miniSpinner} />
-                    {strings.results.loadingMore}
-                  </span>
-                )}
-              </div>
+                  {hasMore && (
+                    <div className={styles.singleActions}>
+                      <button
+                        type="button"
+                        className={styles.btnRandom}
+                        onClick={swapRandom}
+                      >
+                        {strings.results.swapRandom}
+                      </button>
 
-              {!hasMore && (
-                <p className={styles.endMessage}>
-                  {games.length === 1
-                    ? strings.results.endSingular(games.length)
-                    : strings.results.endPlural(games.length)}
-                </p>
+                      <button
+                        type="button"
+                        className={styles.btnShowMore}
+                        onClick={loadNext}
+                      >
+                        {strings.results.showMore}
+                      </button>
+                    </div>
+                  )}
+
+                  {!hasMore && (
+                    <p className={styles.endMessage}>
+                      {strings.results.endSingular(games.length)}
+                    </p>
+                  )}
+                </div>
+              ) : (
+                /* Múltiplos jogos: grid com scroll infinito */
+                <>
+                  <div className={styles.gameGrid}>
+                    {games.map((game, i) => (
+                      <GameCard key={game.id} game={game} isFirst={i === 0} />
+                    ))}
+                  </div>
+
+                  {/* Sentinel de scroll infinito */}
+                  <div ref={sentinelRef} className={styles.scrollSentinel}>
+                    {loadingMore && (
+                      <div className={styles.loadingMore} aria-live="polite">
+                        <span className={styles.spinner} aria-hidden="true" />
+                        {strings.results.loadingMore}
+                      </div>
+                    )}
+                  </div>
+
+                  {!hasMore && !loadingMore && (
+                    <p className={styles.endMessage}>
+                      {games.length === 1
+                        ? strings.results.endSingular(games.length)
+                        : strings.results.endPlural(games.length)}
+                    </p>
+                  )}
+                </>
               )}
             </section>
           )}
