@@ -8,4 +8,5 @@ export interface ResultPanelProps {
   advancedOpen: boolean;
   swapRandom: () => void;
   loadNext: () => void;
+  showAll: () => void;
 }

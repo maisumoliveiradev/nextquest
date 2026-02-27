@@ -28,6 +28,7 @@ export interface UseGameRecommendationReturn {
   recommend: (filters: GameFilters) => void;
   swapRandom: () => void;
   loadNext: () => void;
+  showAll: () => void;
 }
 
 async function findCandidates(filters: GameFilters): Promise<GameDetails[]> {
@@ -123,5 +124,13 @@ export function useGameRecommendation(): UseGameRecommendationReturn {
     setHasMore(pool.slice(BATCH_SIZE).length > 0);
   }, []);
 
-  return { status, games, error, hasMore, recommend, swapRandom, loadNext };
+  const showAll = useCallback(() => {
+    const pool = poolRef.current;
+    if (pool.length === 0) return;
+    poolRef.current = [];
+    setGames((prev) => [...prev, ...pool]);
+    setHasMore(false);
+  }, []);
+
+  return { status, games, error, hasMore, recommend, swapRandom, loadNext, showAll };
 }
