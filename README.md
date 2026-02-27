@@ -1,5 +1,7 @@
 ﻿# NextQuest
 
+> Descubra jogos gratuitos compatíveis com o seu hardware.
+
 **NextQuest** é um recomendador de jogos gratuitos (F2P) para o seu hardware. Informe seus gêneros favoritos, plataforma e RAM disponível — o app busca, filtra e recomenda jogos compatíveis usando a [FreeToGame API](https://www.freetogame.com).
 
 ## Como rodar

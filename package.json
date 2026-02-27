@@ -1,5 +1,6 @@
 {
   "name": "nextquest",
+  "description": "Recomendador de jogos gratuitos (F2P) filtrado por gênero, plataforma e RAM disponível.",
   "private": true,
   "version": "0.0.0",
   "type": "module",
