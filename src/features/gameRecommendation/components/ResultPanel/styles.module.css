@@ -114,6 +114,41 @@
   color: var(--accent);
 }
 
+.btnShowAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.4rem;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    transform 0.1s;
+  width: 100%;
+  max-width: 520px;
+  justify-content: center;
+}
+
+.btnShowAll:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  transform: translateY(-1px);
+}
+
+.btnShowAll:active {
+  transform: translateY(0);
+}
+
+.showAllRow {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem 0 1rem;
+}
+
 .endMessage {
   text-align: center;
   padding: 1.5rem 0 0.5rem;

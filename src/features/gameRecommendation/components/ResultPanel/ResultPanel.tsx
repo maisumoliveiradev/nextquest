@@ -16,6 +16,7 @@ export function ResultPanel({
   advancedOpen,
   swapRandom,
   loadNext,
+  showAll,
 }: ResultPanelProps) {
   const { sentinelRef, loadingMore } = useInfiniteScroll(
     hasMore,
@@ -72,10 +73,18 @@ export function ResultPanel({
 
                   <button
                     type="button"
+                    className={styles.btnShowAll}
+                    onClick={showAll}
+                  >
+                    <ListPlus size={16} aria-hidden="true" />
+                    {strings.results.showAll}
+                  </button>
+
+                  <button
+                    type="button"
                     className={styles.btnShowMore}
                     onClick={loadNext}
                   >
-                    <ListPlus size={16} aria-hidden="true" />
                     {strings.results.showMore}
                   </button>
                 </div>
@@ -101,6 +110,19 @@ export function ResultPanel({
                   </div>
                 )}
               </div>
+
+              {hasMore && !loadingMore && (
+                <div className={styles.showAllRow}>
+                  <button
+                    type="button"
+                    className={styles.btnShowAll}
+                    onClick={showAll}
+                  >
+                    <ListPlus size={16} aria-hidden="true" />
+                    {strings.results.showAll}
+                  </button>
+                </div>
+              )}
 
               {!hasMore && !loadingMore && (
                 <p className={styles.endMessage}>
