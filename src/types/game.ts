@@ -1,7 +1,5 @@
-// ─── Plataforma aceita pela API ───────────────────────────────────────────────
-export type Platform = "pc" | "browser" | "all";
+﻿export type Platform = "pc" | "browser" | "all";
 
-// ─── Item retornado pelo endpoint /api/games ──────────────────────────────────
 export interface GameListItem {
   id: number;
   title: string;
@@ -16,7 +14,6 @@ export interface GameListItem {
   freetogame_profile_url: string;
 }
 
-// ─── Requisitos mínimos do sistema (presentes em alguns jogos PC) ─────────────
 export interface MinimumSystemRequirements {
   os?: string;
   processor?: string;
@@ -25,21 +22,18 @@ export interface MinimumSystemRequirements {
   storage?: string;
 }
 
-// ─── Objeto retornado pelo endpoint /api/game?id= ─────────────────────────────
 export interface GameDetails extends GameListItem {
   description: string;
   minimum_system_requirements?: MinimumSystemRequirements | null;
   screenshots: Array<{ id: number; image: string }>;
 }
 
-// ─── Filtros vindos do formulário ─────────────────────────────────────────────
 export interface GameFilters {
   genres: string[];
   platform: Platform;
   ramGB: number;
 }
 
-// ─── Estado exposto pelo hook ─────────────────────────────────────────────────
 export type RecommendationStatus =
   | "idle"
   | "loading"

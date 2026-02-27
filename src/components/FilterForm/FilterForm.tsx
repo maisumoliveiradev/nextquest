@@ -1,16 +1,12 @@
-import { useState, type FormEvent } from 'react';
+﻿import { useState, type FormEvent } from 'react';
 import type { GameFilters, Platform } from '../../types/game';
 import { AVAILABLE_GENRES } from '../../utils/gameUtils';
 import styles from './FilterForm.module.css';
-
-// ─── Props ────────────────────────────────────────────────────────────────────
 
 interface FilterFormProps {
   onSubmit: (filters: GameFilters) => void;
   isLoading: boolean;
 }
-
-// ─── Validação (fora do JSX) ──────────────────────────────────────────────────
 
 interface ValidationErrors {
   genres?: string;
@@ -35,8 +31,6 @@ function validate(genres: string[], ramRaw: string): ValidationErrors {
 
   return errors;
 }
-
-// ─── Componente ───────────────────────────────────────────────────────────────
 
 export function FilterForm({ onSubmit, isLoading }: FilterFormProps) {
   const [selectedGenres, setSelectedGenres] = useState<string[]>([]);
@@ -67,7 +61,6 @@ export function FilterForm({ onSubmit, isLoading }: FilterFormProps) {
     });
   }
 
-  // Revalida em tempo real após primeiro submit tentado
   function handleGenreToggle(genre: string) {
     toggleGenre(genre);
     if (touched) {
@@ -93,7 +86,7 @@ export function FilterForm({ onSubmit, isLoading }: FilterFormProps) {
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
       <h2 className={styles.formTitle}>Encontre seu próximo jogo</h2>
 
-      {/* ── Gêneros ──────────────────────────────────────────────────────── */}
+      
       <fieldset className={styles.fieldset}>
         <legend className={styles.legend}>
           Gêneros <span className={styles.required}>*</span>
@@ -122,7 +115,7 @@ export function FilterForm({ onSubmit, isLoading }: FilterFormProps) {
         )}
       </fieldset>
 
-      {/* ── Plataforma ───────────────────────────────────────────────────── */}
+      
       <div className={styles.field}>
         <label htmlFor="platform" className={styles.label}>
           Plataforma
@@ -139,7 +132,7 @@ export function FilterForm({ onSubmit, isLoading }: FilterFormProps) {
         </select>
       </div>
 
-      {/* ── RAM ──────────────────────────────────────────────────────────── */}
+      
       <div className={styles.field}>
         <label htmlFor="ram" className={styles.label}>
           RAM disponível (GB) <span className={styles.required}>*</span>
@@ -162,7 +155,7 @@ export function FilterForm({ onSubmit, isLoading }: FilterFormProps) {
         )}
       </div>
 
-      {/* ── Submit ───────────────────────────────────────────────────────── */}
+      
       <button
         type="submit"
         className={styles.submitBtn}

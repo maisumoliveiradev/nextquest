@@ -1,8 +1,4 @@
-/* AdvancedPanel.module.css */
-
-/* ── Panel container ───────────────────────────────────────────────────────── */
-
-.panel {
+﻿.panel {
   width: 220px;
   flex-shrink: 0;
   background: var(--surface);
@@ -11,10 +7,10 @@
   flex-direction: column;
   animation: slideIn 0.22s ease;
   overflow-y: auto;
-  /* altura: main area minus sticky bar */
+  
   max-height: calc(100vh - 56px - 60px);
   position: sticky;
-  top: calc(56px + 60px); /* header + filter bar */
+  top: calc(56px + 60px); 
   align-self: flex-start;
 }
 
@@ -28,8 +24,6 @@
     transform: translateX(0);
   }
 }
-
-/* ── Header ────────────────────────────────────────────────────────────────── */
 
 .panelHeader {
   display: flex;
@@ -64,7 +58,7 @@
   border-radius: var(--radius-sm);
   transition: background 0.15s;
   white-space: nowrap;
-  /* sempre ocupa espaço — evita layout shift */
+  
   visibility: visible;
 }
 
@@ -76,8 +70,6 @@
 .clearBtn:hover {
   background: rgba(255, 82, 82, 0.12);
 }
-
-/* ── Groups ────────────────────────────────────────────────────────────────── */
 
 .groups {
   display: flex;
@@ -102,8 +94,6 @@
   color: var(--accent);
   margin: 0 0 0.5rem;
 }
-
-/* ── Tag list & label ──────────────────────────────────────────────────────── */
 
 .tagList {
   list-style: none;
@@ -139,9 +129,6 @@
   font-weight: 600;
 }
 
-/* ── Custom checkbox ───────────────────────────────────────────────────────── */
-
-/* Hide native checkbox */
 .checkbox {
   position: absolute;
   opacity: 0;
@@ -176,8 +163,6 @@
   border-bottom: 1.5px solid #060e1a;
   transform: translateY(-1px) rotate(-45deg);
 }
-
-/* ── Responsive ────────────────────────────────────────────────────────────── */
 
 @media (max-width: 768px) {
   .panel {

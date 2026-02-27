@@ -1,6 +1,4 @@
-/* FilterForm.module.css */
-
-.form {
+﻿.form {
   background: var(--surface);
   border-radius: var(--radius-lg);
   padding: 2rem;
@@ -16,8 +14,6 @@
   color: var(--text-primary);
   margin: 0;
 }
-
-/* ── Fieldset ──────────────────────────────────────────────────────────────── */
 
 .fieldset {
   border: none;
@@ -36,8 +32,6 @@
   letter-spacing: 0.04em;
   margin-bottom: 0.25rem;
 }
-
-/* ── Genre tags ────────────────────────────────────────────────────────────── */
 
 .genreGrid {
   display: flex;
@@ -74,8 +68,6 @@
   border-color: var(--accent-hover);
   color: #fff;
 }
-
-/* ── Field (label + input/select) ─────────────────────────────────────────── */
 
 .field {
   display: flex;
@@ -118,8 +110,6 @@
   border-color: var(--danger);
 }
 
-/* ── Error messages ────────────────────────────────────────────────────────── */
-
 .errorMsg {
   font-size: 0.82rem;
   color: var(--danger);
@@ -132,8 +122,6 @@
 .errorMsg::before {
   content: "⚠";
 }
-
-/* ── Submit button ─────────────────────────────────────────────────────────── */
 
 .submitBtn {
   margin-top: 0.5rem;
@@ -164,8 +152,6 @@
   cursor: not-allowed;
   transform: none;
 }
-
-/* ── Loading spinner ───────────────────────────────────────────────────────── */
 
 .spinner {
   display: inline-block;

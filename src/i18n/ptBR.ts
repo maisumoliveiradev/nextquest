@@ -1,14 +1,6 @@
-/**
- * Traduções centralizadas — pt-BR
- *
- * Organizado por seção/componente.
- * Importe apenas o namespace necessário em cada arquivo:
- *   import { strings } from '../../i18n/ptBR';
- *   // ou desestruture: import { strings } from '../../i18n/ptBR';  strings.filterBar.submit
- */
+﻿
 
 export const strings = {
-  // ─── App shell ─────────────────────────────────────────────────────────────
   app: {
     title: "NextQuest",
     subtitle: "Jogos gratuitos filtrados pelo seu hardware",
@@ -19,7 +11,6 @@ export const strings = {
     footerSuffix: ". Todos os jogos são gratuitos (F2P).",
   },
 
-  // ─── Idle prompt ───────────────────────────────────────────────────────────
   idle: {
     withPanel: "Selecione os filtros ao lado e clique em Recomendar.",
     withoutPanel:
@@ -29,7 +20,6 @@ export const strings = {
     iconWithoutPanel: "⚙️",
   },
 
-  // ─── Resultados ────────────────────────────────────────────────────────────
   results: {
     swapRandom: "🎲 Sortear outro jogo",
     showMore: "Ver mais jogos disponíveis para a configuração informada",
@@ -38,7 +28,6 @@ export const strings = {
     endPlural: (n: number) => `${n} jogos encontrados com esses filtros.`,
   },
 
-  // ─── Validação (App.tsx) ───────────────────────────────────────────────────
   validation: {
     genresRequired: "Selecione pelo menos 1 gênero ou tag.",
     ramRequired: "Informe a RAM disponível (GB).",
@@ -47,7 +36,6 @@ export const strings = {
     unknownError: "Erro desconhecido.",
   },
 
-  // ─── FilterBar ─────────────────────────────────────────────────────────────
   filterBar: {
     ariaForm: "Filtros de recomendação",
     labelPlatform: "Plataforma",
@@ -65,21 +53,18 @@ export const strings = {
     submitting: "Buscando…",
   },
 
-  // ─── Plataformas ───────────────────────────────────────────────────────────
   platforms: {
     all: "Todos",
     pc: "🖥️ PC",
     browser: "🌐 Navegador",
   },
 
-  // ─── AdvancedPanel ─────────────────────────────────────────────────────────
   advancedPanel: {
     ariaLabel: "Filtros avançados",
     title: "Filtros Avançados",
     clearBtn: (n: number) => `✕ Limpar (${n})`,
   },
 
-  // ─── GameCard ──────────────────────────────────────────────────────────────
   gameCard: {
     featuredBadge: "⭐ Recomendado para você",
     ariaFeatured: "Recomendado para você",
@@ -92,7 +77,6 @@ export const strings = {
     platformBrowser: "🌐 Navegador",
   },
 
-  // ─── States ────────────────────────────────────────────────────────────────
   states: {
     loading: {
       message: "Buscando jogos",

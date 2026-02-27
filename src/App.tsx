@@ -11,8 +11,6 @@ import styles from './App.module.css';
 
 const GENRE_TAGS = new Set(TAG_CATEGORIES['Gênero']);
 
-// ─── Validação (lógica de negócio fora do JSX) ────────────────────────────────
-
 interface ValidationErrors {
   genres?: string;
   ram?: string;
@@ -37,10 +35,7 @@ function validate(tags: string[], ramRaw: string): ValidationErrors {
   return errors;
 }
 
-// ─── App ──────────────────────────────────────────────────────────────────────
-
 export default function App() {
-  // ── Form state (lifted para coordenar FilterBar + AdvancedPanel) ───────────
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [platform, setPlatform] = useState<Platform>('all');
   const [ram, setRam] = useState<string>('');
@@ -48,11 +43,9 @@ export default function App() {
   const [errors, setErrors] = useState<ValidationErrors>({});
   const [touched, setTouched] = useState(false);
 
-  // ── Recommendation state ───────────────────────────────────────────────────
   const { status, games, error, hasMore, recommend, swapRandom, loadNext } =
     useGameRecommendation();
 
-  // ── Infinite scroll ───────────────────────────────────────────────────────
   const [loadingMore, setLoadingMore] = useState(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
@@ -80,15 +73,11 @@ export default function App() {
     return () => observer.disconnect();
   }, [games.length, handleLoadNext]);
 
-  // ── Handlers ──────────────────────────────────────────────────────────────
-
-  // Gêneros selecionados na barra (subset de selectedTags)
   const selectedGenres = useMemo(
     () => selectedTags.filter((t) => GENRE_TAGS.has(t)),
     [selectedTags],
   );
 
-  // Atualiza apenas os gêneros dentro do selectedTags unificado
   function handleGenresChange(genres: string[]) {
     const nonGenreTags = selectedTags.filter((t) => !GENRE_TAGS.has(t));
     handleTagsChange([...genres, ...nonGenreTags]);
@@ -126,7 +115,6 @@ export default function App() {
 
   return (
     <div className={styles.appShell}>
-      {/* ── Header ─────────────────────────────────────────────────────────── */}
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <span className={styles.logo} aria-hidden="true">🎮</span>
@@ -137,7 +125,6 @@ export default function App() {
         </div>
       </header>
 
-      {/* ── Filter bar (sticky) ─────────────────────────────────────────────── */}
       <FilterBar
         platform={platform}
         ram={ram}
@@ -153,9 +140,7 @@ export default function App() {
         onSubmit={handleSubmit}
       />
 
-      {/* ── Content ─────────────────────────────────────────────────────────── */}
       <div className={`${styles.content} ${advancedOpen ? styles.contentWithSidebar : ''}`}>
-        {/* Sidebar de filtros avançados */}
         {advancedOpen && (
           <AdvancedPanel
             selectedTags={selectedTags}
@@ -164,7 +149,6 @@ export default function App() {
           />
         )}
 
-        {/* Área de resultado */}
         <main className={styles.resultArea} aria-live="polite" aria-label={strings.app.ariaMain}>
           {status === 'idle' && (
             <div className={styles.idlePrompt}>
@@ -186,14 +170,12 @@ export default function App() {
           {status === 'empty' && <EmptyState />}
           {status === 'success' && games.length > 0 && (
             <section aria-label={strings.app.ariaResults}>
-              {/* Um único jogo: exibe centralizado + botões de ação */}
               {games.length === 1 ? (
                 <>
                   <div className={styles.singleResult}>
                     <GameCard key={games[0].id} game={games[0]} isFirst />
                   </div>
 
-                  {/* Barra fixa no rodapé — evita layout shift ao trocar de jogo */}
                   {hasMore ? (
                     <div className={styles.singleActions}>
                       <button
@@ -219,7 +201,6 @@ export default function App() {
                   )}
                 </>
               ) : (
-                /* Múltiplos jogos: grid com scroll infinito */
                 <>
                   <div className={styles.gameGrid}>
                     {games.map((game, i) => (
@@ -227,7 +208,6 @@ export default function App() {
                     ))}
                   </div>
 
-                  {/* Sentinel de scroll infinito */}
                   <div ref={sentinelRef} className={styles.scrollSentinel}>
                     {loadingMore && (
                       <div className={styles.loadingMore} aria-live="polite">
@@ -251,7 +231,6 @@ export default function App() {
         </main>
       </div>
 
-      {/* ── Footer ─────────────────────────────────────────────────────────── */}
       <footer className={styles.footer}>
         <p>
           {strings.app.footer}{' '}

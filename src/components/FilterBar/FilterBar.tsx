@@ -1,10 +1,8 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+﻿import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Platform } from '../../types/game';
 import { TAG_CATEGORIES } from '../../utils/gameUtils';
 import { strings } from '../../i18n/ptBR';
 import styles from './FilterBar.module.css';
-
-// ─── Props ────────────────────────────────────────────────────────────────────
 
 interface FilterBarProps {
   platform: Platform;
@@ -33,8 +31,6 @@ function formatLabel(tag: string) {
   return tag.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 }
 
-// ─── GenreDropdown (interno) ──────────────────────────────────────────────────
-
 interface GenreDropdownProps {
   selected: string[];
   onChange: (genres: string[]) => void;
@@ -45,7 +41,6 @@ function GenreDropdown({ selected, onChange, hasError }: GenreDropdownProps) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
-  // Fecha ao clicar fora
   useEffect(() => {
     if (!open) return;
     function handleClick(e: MouseEvent) {
@@ -98,7 +93,7 @@ function GenreDropdown({ selected, onChange, hasError }: GenreDropdownProps) {
 
       {open && (
         <div className={styles.genreDropdownMenu} role="listbox" aria-multiselectable="true">
-          {/* Opção "Selecionar todos" */}
+          
           <label
             className={`${styles.genreOption} ${styles.genreSelectAll} ${allSelected ? styles.genreOptionChecked : ''}`}
             role="option"
@@ -149,8 +144,6 @@ function GenreDropdown({ selected, onChange, hasError }: GenreDropdownProps) {
   );
 }
 
-// ─── FilterBar ────────────────────────────────────────────────────────────────
-
 export function FilterBar({
   platform,
   ram,
@@ -172,7 +165,7 @@ export function FilterBar({
       noValidate
       aria-label={strings.filterBar.ariaForm}
     >
-      {/* ── Plataforma (tabs) ──────────────────────────────────────────── */}
+      
       <div className={styles.group}>
         <span className={styles.groupLabel}>{strings.filterBar.labelPlatform}</span>
         <div className={styles.platformTabs} role="group" aria-label={strings.filterBar.labelPlatform}>
@@ -189,13 +182,13 @@ export function FilterBar({
             </button>
           ))}
         </div>
-        {/* Placeholder para igualar altura com grupos que têm erro */}
+        
         <p className={styles.fieldErrorHidden} aria-hidden="true">&nbsp;</p>
       </div>
 
       <span className={styles.divider} aria-hidden="true" />
 
-      {/* ── Gênero (dropdown) ─────────────────────────────────────────── */}
+      
       <div className={styles.group}>
         <span className={styles.groupLabel}>{strings.filterBar.labelGenre}</span>
         <GenreDropdown
@@ -214,7 +207,7 @@ export function FilterBar({
 
       <span className={styles.divider} aria-hidden="true" />
 
-      {/* ── RAM ───────────────────────────────────────────────────────── */}
+      
       <div className={styles.group}>
         <label htmlFor="ram-bar" className={styles.groupLabel}>
           {strings.filterBar.labelRam}
@@ -244,7 +237,7 @@ export function FilterBar({
 
       <span className={styles.divider} aria-hidden="true" />
 
-      {/* ── Advanced Filters toggle ────────────────────────────────────── */}
+      
       <button
         type="button"
         className={`${styles.advancedBtn} ${advancedOpen ? styles.advancedBtnActive : ''}`}
@@ -268,8 +261,7 @@ export function FilterBar({
         )}
       </button>
 
-
-      {/* ── Submit ────────────────────────────────────────────────────── */}
+      
       <button
         type="submit"
         className={styles.submitBtn}

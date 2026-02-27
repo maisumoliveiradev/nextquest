@@ -1,8 +1,4 @@
-/* FilterBar.module.css */
-
-/* ── Bar container ─────────────────────────────────────────────────────────── */
-
-.bar {
+﻿.bar {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -12,12 +8,10 @@
   border-bottom: 1px solid var(--border);
   padding: 0.75rem 1.5rem;
   position: sticky;
-  top: 56px; /* altura do header */
+  top: 56px; 
   z-index: 9;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
-
-/* ── Group (label + control) ───────────────────────────────────────────────── */
 
 .group {
   display: flex;
@@ -33,8 +27,6 @@
   color: var(--text-muted);
   white-space: nowrap;
 }
-
-/* ── Platform tabs ────────────────────────────────────────────────────────── */
 
 .platformTabs {
   display: flex;
@@ -77,8 +69,6 @@
   color: #060e1a;
 }
 
-/* ── RAM input ────────────────────────────────────────────────────────────── */
-
 .ramWrapper {
   position: relative;
 }
@@ -103,9 +93,6 @@
   border-color: var(--danger) !important;
 }
 
-/* ── Divider ──────────────────────────────────────────────────────────────── */
-
-/* margin-top = altura do groupLabel (~0.65rem × 1.2) + gap (0.2rem) ≈ 1rem */
 .divider {
   display: block;
   width: 1px;
@@ -114,8 +101,6 @@
   flex-shrink: 0;
   margin-top: 1rem;
 }
-
-/* ── Advanced Filters button ──────────────────────────────────────────────── */
 
 .advancedBtn {
   display: flex;
@@ -157,8 +142,6 @@
   flex-shrink: 0;
 }
 
-/* ── Badge (contagem de filtros ativos) ───────────────────────────────────── */
-
 .badge {
   display: inline-flex;
   align-items: center;
@@ -179,8 +162,6 @@
   color: #060e1a;
 }
 
-/* ── Field error (inline under input) ────────────────────────────────────── */
-
 .fieldError {
   font-size: 0.75rem;
   color: var(--danger);
@@ -189,7 +170,6 @@
   margin-top: 0.2rem;
 }
 
-/* Espaço sempre reservado — sem aparência visível */
 .fieldErrorHidden {
   font-size: 0.75rem;
   margin: 0;
@@ -199,13 +179,9 @@
   user-select: none;
 }
 
-/* ── Spacer (empurra submit para a direita) ───────────────────────────────── */
-
 .spacer {
   flex: 1;
 }
-
-/* ── Submit button ────────────────────────────────────────────────────────── */
 
 .submitBtn {
   display: flex;
@@ -237,8 +213,6 @@
   transform: none;
 }
 
-/* ── Spinner ──────────────────────────────────────────────────────────────── */
-
 .spinner {
   display: inline-block;
   width: 0.9rem;
@@ -254,8 +228,6 @@
     transform: rotate(360deg);
   }
 }
-
-/* ── Genre Dropdown ───────────────────────────────────────────────────────── */
 
 .genreDropdownWrapper {
   position: relative;
@@ -359,7 +331,6 @@
   transition: background 0.1s;
 }
 
-/* "Selecionar todos" — separador inferior */
 .genreSelectAll {
   border-bottom: 1px solid var(--border);
   margin-bottom: 0.25rem;
@@ -376,7 +347,6 @@
   font-weight: 600;
 }
 
-/* Custom checkbox */
 .genreCheckmark {
   width: 1rem;
   height: 1rem;
@@ -434,8 +404,6 @@
   border-color: var(--danger);
   color: var(--danger);
 }
-
-/* ── Responsive ───────────────────────────────────────────────────────────── */
 
 @media (max-width: 640px) {
   .bar {

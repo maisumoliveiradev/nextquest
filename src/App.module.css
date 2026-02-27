@@ -1,13 +1,9 @@
-/* App.module.css */
-
-.appShell {
+﻿.appShell {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
   background: var(--bg);
 }
-
-/* ── Header ────────────────────────────────────────────────────────────────── */
 
 .header {
   background: var(--surface);
@@ -47,8 +43,6 @@
   margin: 0;
 }
 
-/* ── Content area (abaixo do filter bar) ───────────────────────────────────── */
-
 .content {
   flex: 1;
   display: flex;
@@ -58,7 +52,6 @@
   margin: 0 auto;
 }
 
-/* Quando sidebar aberta: sidebar colada à esquerda da página, resultado ocupa o resto */
 .contentWithSidebar {
   flex-direction: row;
   align-items: flex-start;
@@ -66,15 +59,11 @@
   margin: 0;
 }
 
-/* ── Result area ────────────────────────────────────────────────────────────── */
-
 .resultArea {
   flex: 1;
   padding: 2rem 1.5rem;
   min-height: 400px;
 }
-
-/* ── Idle state prompt ─────────────────────────────────────────────────────── */
 
 .idlePrompt {
   display: flex;
@@ -95,12 +84,10 @@
   animation: float 3s ease-in-out infinite;
 }
 
-/* Ícone exibido apenas em desktop (painel à esquerda → 👈) */
 .idleIconDesktop {
   display: inline;
 }
 
-/* Ícone exibido apenas em mobile (painel acima → ☝️) */
 .idleIconMobile {
   display: none;
 }
@@ -115,15 +102,11 @@
   }
 }
 
-/* ── Game grid (8 cards por página) ─────────────────────────────────────────── */
-
 .gameGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(256px, 1fr));
   gap: 1.25rem;
 }
-
-/* ── Visão de jogo único ─────────────────────────────────────────────────────── */
 
 .singleResult {
   display: flex;
@@ -132,11 +115,10 @@
   max-width: 520px;
   width: 100%;
   margin: 0 auto;
-  /* espaço para não ficar atrás da barra fixa de ações */
+  
   padding-bottom: 120px;
 }
 
-/* Barra fixa no rodapé da tela — não afeta o layout do card */
 .singleActions {
   position: fixed;
   bottom: 0;
@@ -153,7 +135,6 @@
   z-index: 8;
 }
 
-/* Botão "🎲 Sortear outro jogo" */
 .btnRandom {
   display: inline-flex;
   align-items: center;
@@ -184,7 +165,6 @@
   transform: translateY(0);
 }
 
-/* Botão "Ver mais jogos disponíveis..." */
 .btnShowMore {
   background: none;
   border: none;
@@ -202,15 +182,12 @@
   color: var(--accent);
 }
 
-/* Mensagem ao esgotar todos os resultados */
 .endMessage {
   text-align: center;
   padding: 1.5rem 0 0.5rem;
   color: var(--text-muted);
   font-size: 0.82rem;
 }
-
-/* ── Infinite scroll sentinel & spinner ────────────────────────────────────── */
 
 .scrollSentinel {
   display: flex;
@@ -245,8 +222,6 @@
   }
 }
 
-/* ── Footer ────────────────────────────────────────────────────────────────── */
-
 .footer {
   border-top: 1px solid var(--border);
   padding: 1.25rem 1.5rem;
@@ -264,10 +239,8 @@
   text-decoration: underline;
 }
 
-/* ── Responsive ────────────────────────────────────────────────────────────── */
-
 @media (max-width: 768px) {
-  /* Em mobile, sidebar vai para cima do resultado */
+  
   .contentWithSidebar {
     flex-direction: column;
   }
@@ -286,7 +259,7 @@
     width: 100%;
   }
 
-  /* Em mobile o painel fica acima → mostra ☝️, esconde 👈 */
+  
   .idleIconDesktop {
     display: none;
   }

@@ -1,8 +1,6 @@
-import { TAG_CATEGORIES } from '../../utils/gameUtils';
+﻿import { TAG_CATEGORIES } from '../../utils/gameUtils';
 import { strings } from '../../i18n/ptBR';
 import styles from './AdvancedPanel.module.css';
-
-// ─── Props ────────────────────────────────────────────────────────────────────
 
 interface AdvancedPanelProps {
   selectedTags: string[];
@@ -10,16 +8,12 @@ interface AdvancedPanelProps {
   onClear: () => void;
 }
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
 function formatTagLabel(tag: string): string {
   return tag
     .split('-')
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
 }
-
-// ─── Componente ───────────────────────────────────────────────────────────────
 
 export function AdvancedPanel({
   selectedTags,
@@ -41,7 +35,7 @@ export function AdvancedPanel({
       aria-label={strings.advancedPanel.ariaLabel}
       onClick={(e) => e.stopPropagation()}
     >
-      {/* ── Header ───────────────────────────────────────────────── */}
+      
       <div className={styles.panelHeader}>
         <h2 className={styles.panelTitle}>{strings.advancedPanel.title}</h2>
         <button
@@ -54,7 +48,7 @@ export function AdvancedPanel({
         </button>
       </div>
 
-      {/* ── Grupos de tags ──────────────────────────────────────────── */}
+      
       <div className={styles.groups}>
         {Object.entries(TAG_CATEGORIES).map(([category, tags]) => (
           <div key={category} className={styles.group}>

@@ -1,7 +1,5 @@
-import { strings } from '../../i18n/ptBR';
+﻿import { strings } from '../../i18n/ptBR';
 import styles from './States.module.css';
-
-// ─── Loading ──────────────────────────────────────────────────────────────────
 
 export function LoadingState() {
   return (
@@ -17,8 +15,6 @@ export function LoadingState() {
   );
 }
 
-// ─── Error ────────────────────────────────────────────────────────────────────
-
 interface ErrorStateProps {
   message: string;
 }
@@ -33,8 +29,6 @@ export function ErrorState({ message }: ErrorStateProps) {
     </div>
   );
 }
-
-// ─── Empty ────────────────────────────────────────────────────────────────────
 
 export function EmptyState() {
   return (

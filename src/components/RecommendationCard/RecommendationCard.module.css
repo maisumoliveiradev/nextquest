@@ -1,6 +1,4 @@
-/* RecommendationCard.module.css */
-
-.card {
+﻿.card {
   background: var(--surface);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
@@ -20,8 +18,6 @@
     transform: translateY(0);
   }
 }
-
-/* ── Thumbnail ─────────────────────────────────────────────────────────────── */
 
 .thumbnailWrapper {
   position: relative;
@@ -56,8 +52,6 @@
   text-transform: uppercase;
 }
 
-/* ── Content ───────────────────────────────────────────────────────────────── */
-
 .content {
   padding: 1.5rem;
   display: flex;
@@ -73,8 +67,6 @@
   margin: 0;
   line-height: 1.2;
 }
-
-/* ── Meta list ─────────────────────────────────────────────────────────────── */
 
 .metaList {
   list-style: none;
@@ -106,21 +98,17 @@
   text-transform: capitalize;
 }
 
-/* ── Description ───────────────────────────────────────────────────────────── */
-
 .description {
   font-size: 0.9rem;
   color: var(--text-secondary);
   line-height: 1.6;
   margin: 0;
-  /* Limite de 3 linhas com ellipsis */
+  
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-
-/* ── Actions ───────────────────────────────────────────────────────────────── */
 
 .actions {
   margin-top: auto;
@@ -176,8 +164,6 @@
   margin: 0;
   font-style: italic;
 }
-
-/* ── Responsive ────────────────────────────────────────────────────────────── */
 
 @media (max-width: 480px) {
   .metaList {

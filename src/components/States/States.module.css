@@ -1,6 +1,4 @@
-/* States.module.css */
-
-.wrapper {
+﻿.wrapper {
   background: var(--surface);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
@@ -49,8 +47,6 @@
   background: var(--bg);
   border: 1px solid var(--border);
 }
-
-/* ── Loading pulse ─────────────────────────────────────────────────────────── */
 
 .loadingPulse {
   display: flex;

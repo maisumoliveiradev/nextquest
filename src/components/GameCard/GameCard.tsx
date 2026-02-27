@@ -1,17 +1,12 @@
-import type { GameDetails } from '../../types/game';
+﻿import type { GameDetails } from '../../types/game';
 import { parseRamRequirement } from '../../utils/gameUtils';
 import { strings } from '../../i18n/ptBR';
 import styles from './GameCard.module.css';
 
-// ─── Props ────────────────────────────────────────────────────────────────────
-
 interface GameCardProps {
   game: GameDetails;
-  /** Primeiro card recebe a tag "Recomendado para você" */
   isFirst?: boolean;
 }
-
-// ─── Helpers ──────────────────────────────────────────────────────────────────
 
 function formatRam(game: GameDetails): string {
   const ram = parseRamRequirement(game);
@@ -25,15 +20,13 @@ function platformLabel(platform: string): string {
   return platform;
 }
 
-// ─── Componente ───────────────────────────────────────────────────────────────
-
 export function GameCard({ game, isFirst = false }: GameCardProps) {
   return (
     <article
       className={`${styles.card} ${isFirst ? styles.cardFeatured : ''}`}
       aria-label={game.title}
     >
-      {/* Thumbnail */}
+      
       <div className={styles.thumbnailWrapper}>
         <img
           src={game.thumbnail}
@@ -49,13 +42,13 @@ export function GameCard({ game, isFirst = false }: GameCardProps) {
         <span className={styles.genrePill}>{game.genre}</span>
       </div>
 
-      {/* Corpo */}
+      
       <div className={styles.body}>
         <h3 className={styles.title}>{game.title}</h3>
 
         <p className={styles.description}>{game.short_description}</p>
 
-        {/* Metadados compactos */}
+        
         <dl className={styles.meta}>
           <div className={styles.metaItem}>
             <dt>{strings.gameCard.metaPlatform}</dt>
