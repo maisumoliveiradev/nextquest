@@ -1,4 +1,7 @@
-export function excludeById<T extends { id: number }>(items: T[], excludeId: number): T[] {
+export function excludeById<T extends { id: number }>(
+  items: T[],
+  excludeId: number,
+): T[] {
   return items.filter((item) => item.id !== excludeId);
 }
 

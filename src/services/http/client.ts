@@ -1,4 +1,4 @@
-export const BASE_URL = '/api';
+export const BASE_URL = "/api";
 
 export async function handleResponse<T>(response: Response): Promise<T> {
   if (!response.ok) {
