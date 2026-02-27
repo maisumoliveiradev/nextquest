@@ -1,26 +1,26 @@
 import { Gamepad2 } from 'lucide-react';
 import { strings } from '../../../i18n/ptBR';
 import type { AppShellProps } from './types';
-import styles from './styles.module.css';
+import { Shell, Header, HeaderInner, Logo, SiteTitle, SiteSubtitle, Footer } from './styles';
 
 export function AppShell({ children }: AppShellProps) {
   return (
-    <div className={styles.appShell}>
-      <header className={styles.header}>
-        <div className={styles.headerInner}>
-          <span className={styles.logo} aria-hidden="true">
+    <Shell>
+      <Header>
+        <HeaderInner>
+          <Logo aria-hidden="true">
             <Gamepad2 size={28} strokeWidth={1.75} />
-          </span>
+          </Logo>
           <div>
-            <h1 className={styles.siteTitle}>{strings.app.title}</h1>
-            <p className={styles.siteSubtitle}>{strings.app.subtitle}</p>
+            <SiteTitle>{strings.app.title}</SiteTitle>
+            <SiteSubtitle>{strings.app.subtitle}</SiteSubtitle>
           </div>
-        </div>
-      </header>
+        </HeaderInner>
+      </Header>
 
       {children}
 
-      <footer className={styles.footer}>
+      <Footer>
         <p>
           {strings.app.footer}{' '}
           <a
@@ -32,7 +32,7 @@ export function AppShell({ children }: AppShellProps) {
           </a>
           {strings.app.footerSuffix}
         </p>
-      </footer>
-    </div>
+      </Footer>
+    </Shell>
   );
 }
