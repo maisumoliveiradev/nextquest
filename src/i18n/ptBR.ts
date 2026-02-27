@@ -18,6 +18,7 @@
   results: {
     swapRandom: "Sortear outro jogo",
     showMore: "Ver mais jogos disponíveis para a configuração informada",
+    showAll: "Ver todos os jogos encontrados",
     loadingMore: "Carregando mais jogos…",
     endSingular: (n: number) => `${n} jogo encontrado com esses filtros.`,
     endPlural: (n: number) => `${n} jogos encontrados com esses filtros.`,
