@@ -156,7 +156,7 @@
 }
 
 .tagLabelChecked .checkmark::after {
-  content: '';
+  content: "";
   display: block;
   width: 5px;
   height: 3px;

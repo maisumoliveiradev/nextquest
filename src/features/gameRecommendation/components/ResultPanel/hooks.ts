@@ -1,5 +1,5 @@
-import { useCallback, useState } from 'react';
-import { useIntersectionObserver } from '../../../../shared/hooks';
+import { useCallback, useState } from "react";
+import { useIntersectionObserver } from "../../../../shared/hooks";
 
 export function useInfiniteScroll(
   hasMore: boolean,
@@ -19,7 +19,7 @@ export function useInfiniteScroll(
 
   const sentinelRef = useIntersectionObserver(
     handleLoadNext,
-    { rootMargin: '200px' },
+    { rootMargin: "200px" },
     enabled,
   );
 

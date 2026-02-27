@@ -1,2 +1,2 @@
-export { RecommendationCard } from './RecommendationCard';
-export type { RecommendationCardProps } from './types';
+export { RecommendationCard } from "./RecommendationCard";
+export type { RecommendationCardProps } from "./types";

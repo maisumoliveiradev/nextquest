@@ -367,7 +367,7 @@
 }
 
 .genreOptionChecked .genreCheckmark::after {
-  content: '';
+  content: "";
   display: block;
   width: 0.35rem;
   height: 0.6rem;

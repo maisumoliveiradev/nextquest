@@ -1,2 +1,2 @@
-export { ResultPanel } from './ResultPanel';
-export type { ResultPanelProps } from './types';
+export { ResultPanel } from "./ResultPanel";
+export type { ResultPanelProps } from "./types";

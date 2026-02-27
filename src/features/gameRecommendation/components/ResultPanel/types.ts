@@ -1,4 +1,4 @@
-import type { RecommendationStatus, GameDetails } from '../../types/game';
+import type { RecommendationStatus, GameDetails } from "../../types/game";
 
 export interface ResultPanelProps {
   status: RecommendationStatus;

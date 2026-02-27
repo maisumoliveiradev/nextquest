@@ -1,5 +1,5 @@
-import type { FormEvent } from 'react';
-import type { Platform } from '../../types/filters';
+import type { FormEvent } from "react";
+import type { Platform } from "../../types/filters";
 
 export interface FilterFormProps {
   platform: Platform;
