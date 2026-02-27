@@ -1,8 +1,8 @@
-import type { GameDetails } from '../types/game';
+import type { GameDetails } from "../types/game";
 
 export function parseRamRequirement(details: GameDetails): number | null {
   const memory = details.minimum_system_requirements?.memory;
-  if (!memory || memory.trim() === '') return null;
+  if (!memory || memory.trim() === "") return null;
 
   const uppered = memory.toUpperCase();
 

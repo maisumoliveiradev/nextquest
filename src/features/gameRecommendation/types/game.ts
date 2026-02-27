@@ -26,4 +26,9 @@ export interface GameDetails extends GameListItem {
   screenshots: Array<{ id: number; image: string }>;
 }
 
-export type RecommendationStatus = 'idle' | 'loading' | 'error' | 'empty' | 'success';
+export type RecommendationStatus =
+  | "idle"
+  | "loading"
+  | "error"
+  | "empty"
+  | "success";

@@ -3,4 +3,4 @@ export {
   fetchGamesList,
   fetchGameDetails,
   fetchWithConcurrencyLimit,
-} from './gameRecommendation.api';
+} from "./gameRecommendation.api";

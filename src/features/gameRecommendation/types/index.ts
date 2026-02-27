@@ -3,6 +3,6 @@ export type {
   GameDetails,
   MinimumSystemRequirements,
   RecommendationStatus,
-} from './game';
+} from "./game";
 
-export type { Platform, GameFilters } from './filters';
+export type { Platform, GameFilters } from "./filters";
