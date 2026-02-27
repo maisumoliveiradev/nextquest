@@ -2,7 +2,10 @@ import { X } from 'lucide-react';
 import { TAG_CATEGORIES } from '../../utils/tagCategories';
 import { strings } from '../../../../i18n/ptBR';
 import type { AdvancedFiltersProps } from './types';
-import styles from './styles.module.css';
+import {
+  Panel, PanelHeader, PanelTitle, ClearBtn,
+  Groups, Group, GroupTitle, TagList, TagLabel, Checkmark, HiddenCheckbox,
+} from './styles';
 
 function formatTagLabel(tag: string): string {
   return tag
@@ -25,54 +28,49 @@ export function AdvancedFilters({
   }
 
   return (
-    <aside
+    <Panel
       id="advanced-panel"
-      className={styles.panel}
       aria-label={strings.advancedPanel.ariaLabel}
       onClick={(e) => e.stopPropagation()}
     >
-      <div className={styles.panelHeader}>
-        <h2 className={styles.panelTitle}>{strings.advancedPanel.title}</h2>
-        <button
+      <PanelHeader>
+        <PanelTitle>{strings.advancedPanel.title}</PanelTitle>
+        <ClearBtn
           type="button"
-          className={`${styles.clearBtn}${selectedTags.length === 0 ? ` ${styles.clearBtnHidden}` : ''}`}
+          $hidden={selectedTags.length === 0}
           onClick={onClear}
           tabIndex={selectedTags.length === 0 ? -1 : 0}
         >
           <X size={13} aria-hidden="true" />
           {strings.advancedPanel.clearBtn(selectedTags.length)}
-        </button>
-      </div>
+        </ClearBtn>
+      </PanelHeader>
 
-      <div className={styles.groups}>
+      <Groups>
         {Object.entries(TAG_CATEGORIES).map(([category, tags]) => (
-          <div key={category} className={styles.group}>
-            <h3 className={styles.groupTitle}>{category}</h3>
-            <ul className={styles.tagList}>
+          <Group key={category}>
+            <GroupTitle>{category}</GroupTitle>
+            <TagList>
               {tags.map((tag) => {
                 const checked = selectedTags.includes(tag);
                 return (
                   <li key={tag}>
-                    <label
-                      className={`${styles.tagLabel} ${checked ? styles.tagLabelChecked : ''}`}
-                    >
-                      <input
-                        type="checkbox"
-                        className={styles.checkbox}
+                    <TagLabel $checked={checked}>
+                      <HiddenCheckbox
                         checked={checked}
                         onChange={() => toggleTag(tag)}
                         aria-label={formatTagLabel(tag)}
                       />
-                      <span className={styles.checkmark} aria-hidden="true" />
+                      <Checkmark aria-hidden="true" />
                       {formatTagLabel(tag)}
-                    </label>
+                    </TagLabel>
                   </li>
                 );
               })}
-            </ul>
-          </div>
+            </TagList>
+          </Group>
         ))}
-      </div>
-    </aside>
+      </Groups>
+    </Panel>
   );
 }
