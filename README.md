@@ -62,7 +62,10 @@ src/
     gameRecommendation/
       api/           # Integração com FreeToGame API
       components/    # Componentes de domínio (FilterForm, ResultPanel…)
-      hooks/         # Hook principal de estado e lógica de recomendação
+      hooks/
+        useGameRecommendation/
+          index.ts   # Lógica do hook
+          types.ts   # Interface UseGameRecommendationReturn
       types/         # Tipos e interfaces do domínio (game.ts, filters.ts)
       utils/         # Funções puras de transformação e filtro
   pages/
@@ -86,14 +89,16 @@ src/
 | `services/http`                                    | Infraestrutura HTTP (fetch, concorrência)     | Qualquer lógica de domínio |
 | `shared/*`                                         | Utilitários genéricos sem contexto de domínio | Importar de `features/`    |
 
-### Padrão interno de componente
+### Padrão interno de módulo
+
+Tanto componentes quanto hooks complexos seguem a mesma convenção de pasta:
 
 ```
-NomeDoComponente/
-  index.tsx   # JSX puro + tipagens locais de props importadas de types.ts
-  styles.ts   # Styled-components escopados ao componente
-  types.ts    # Props e interfaces locais
-  hooks.ts    # (opcional) Hook isolável do componente
+NomeDoModulo/
+  index.tsx / index.ts   # Implementação principal (JSX ou lógica pura)
+  styles.ts              # Styled-components escopados (apenas componentes)
+  types.ts               # Props, interfaces e tipos locais
+  hooks.ts               # (opcional) Hook isolável do componente
 ```
 
 ---
@@ -112,7 +117,8 @@ Usuário preenche filtros (gênero, RAM, plataforma)
              Jogos sem informação de RAM são INCLUÍDOS (ausente = não bloqueante)
           5. Ordena por RAM decrescente (maior RAM = mais exigente = exibido primeiro)
       → Exibe 1 jogo (PAGE_SIZE = 1)
-      → Pool restante disponível para swapRandom() e loadNext() (BATCH_SIZE = 6)
+      → Pool restante disponível para swapRandom(), loadNext() e showAll() (BATCH_SIZE = 6)
+      → Botão "Nova busca" chama reset() — limpa resultados e restaura formulário ao estado inicial
 ```
 
 ### Controle de concorrência
@@ -126,6 +132,10 @@ Se o jogo não tem campo `memory` em `minimum_system_requirements`, ele é **inc
 ---
 
 ## Decisões de projeto
+
+### Painel de filtros avançados como overlay
+
+O `AdvancedFilters` é renderizado com `position: absolute` dentro de um wrapper `position: relative`, em vez de participar do fluxo normal do layout. Isso garante que abrir ou fechar o painel não desloca nenhum elemento já renderizado (zero layout shift). No mobile o painel volta ao fluxo normal (exibe acima do conteúdo em coluna).
 
 ### styled-components como solução de estilos
 
@@ -141,10 +151,6 @@ Variáveis de design (cores, espaçamentos, raios) são definidas como CSS custo
 ### Sem React Router
 
 Não há `react-router-dom` instalado. `src/app/routes.tsx` existe para respeitar a estrutura prevista, mas renderiza `<Home />` diretamente. Quando houver mais páginas, basta substituir o conteúdo de `routes.tsx` pela configuração de rotas.
-
-### Dead code removido
-
-`src/components/FilterForm/` e `src/components/RecommendationCard/` nunca foram importados pelo `App.tsx` ativo. Foram deletados para evitar confusão.
 
 ---
 
