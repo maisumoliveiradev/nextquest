@@ -35,15 +35,13 @@ pnpm tsc --noEmit  # checagem de tipos TypeScript
 
 ---
 
----
-
 ## Tecnologias
 
 | Camada       | Tech                                   |
 | ------------ | -------------------------------------- |
 | UI           | React 18 + TypeScript                  |
 | Build        | Vite                                   |
-| Estilos      | CSS Modules                            |
+| Estilos      | styled-components 6                    |
 | HTTP / Async | fetch nativo + `@tanstack/react-query` |
 | Ícones       | lucide-react                           |
 
@@ -92,11 +90,10 @@ src/
 
 ```
 NomeDoComponente/
-  index.ts              # Re-exporta o componente e seus tipos
-  NomeDoComponente.tsx  # JSX puro, sem lógica de negócio
-  styles.module.css     # Estilos escopados (CSS Modules)
-  types.ts              # Props e interfaces locais
-  hooks.ts              # (opcional) Hook isolável do componente
+  index.tsx   # JSX puro + tipagens locais de props importadas de types.ts
+  styles.ts   # Styled-components escopados ao componente
+  types.ts    # Props e interfaces locais
+  hooks.ts    # (opcional) Hook isolável do componente
 ```
 
 ---
@@ -130,14 +127,16 @@ Se o jogo não tem campo `memory` em `minimum_system_requirements`, ele é **inc
 
 ## Decisões de projeto
 
-### CSS Modules em vez de styled-components
+### styled-components como solução de estilos
 
-A especificação prevê `styles.ts` com styled-components. Optou-se por manter **CSS Modules** (`styles.module.css`) porque:
+Todos os estilos são escritos em **styled-components 6** (`styles.ts` por componente). Isso garante:
 
-- O projeto já utilizava CSS Modules de forma consistente
-- Mudar exigiria nova dependência + reescrita completa de todos os estilos
-- CSS Modules oferecem o mesmo benefício de escopo por componente
-- Risco de regressão visual sem testes automatizados de UI
+- Escopo por componente sem conflitos de classe
+- Colocação de lógica condicional de estilo diretamente em TypeScript
+- Suporte a _transient props_ (`$propName`) para evitar leakage de atributos no DOM
+- Reutilização de componentes estilizados como referências em seletores CSS (`${Card}:hover &`)
+
+Variáveis de design (cores, espaçamentos, raios) são definidas como CSS custom properties em `src/index.css` e consumidas nos templates via `var(--token)`.
 
 ### Sem React Router
 
@@ -152,9 +151,11 @@ Não há `react-router-dom` instalado. `src/app/routes.tsx` existe para respeita
 ## Scripts
 
 ```bash
-pnpm dev      # Servidor de desenvolvimento
-pnpm build    # Compilação TypeScript + build de producao
-pnpm lint     # ESLint
+pnpm dev          # Servidor de desenvolvimento
+pnpm build        # Compilação TypeScript + build de produção
+pnpm preview      # Preview do build de produção
+pnpm lint         # ESLint
+pnpm tsc --noEmit # Checagem de tipos sem emitir arquivos
 ```
 
 ---
