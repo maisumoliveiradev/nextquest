@@ -1,4 +1,5 @@
-﻿import { strings } from '../../i18n/ptBR';
+﻿import { AlertTriangle, Gamepad2 } from 'lucide-react';
+import { strings } from '../../i18n/ptBR';
 import styles from './States.module.css';
 
 export function LoadingState() {
@@ -22,7 +23,7 @@ interface ErrorStateProps {
 export function ErrorState({ message }: ErrorStateProps) {
   return (
     <div className={styles.wrapper} role="alert">
-      <span className={styles.icon} aria-hidden="true">⚠️</span>
+      <AlertTriangle className={styles.icon} size={48} strokeWidth={1.5} aria-hidden="true" />
       <p className={styles.message}>{strings.states.error.message}</p>
       <p className={styles.hint}>{message}</p>
       <p className={styles.hint}>{strings.states.error.hint}</p>
@@ -33,7 +34,7 @@ export function ErrorState({ message }: ErrorStateProps) {
 export function EmptyState() {
   return (
     <div className={styles.wrapper} role="status" aria-live="polite">
-      <span className={styles.icon} aria-hidden="true">🕹️</span>
+      <Gamepad2 className={styles.icon} size={48} strokeWidth={1.5} aria-hidden="true" />
       <p className={styles.message}>{strings.states.empty.message}</p>
       <p className={styles.hint}>{strings.states.empty.hint}</p>
       <ul className={styles.tips}>

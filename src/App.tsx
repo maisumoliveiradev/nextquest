@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { Gamepad2, ChevronLeft, ChevronUp, Settings, Shuffle, ListPlus } from 'lucide-react';
 import type { Platform } from './types/game';
 import { useGameRecommendation } from './hooks/useGameRecommendation';
 import { FilterBar } from './components/FilterBar/FilterBar';
@@ -117,7 +118,7 @@ export default function App() {
     <div className={styles.appShell}>
       <header className={styles.header}>
         <div className={styles.headerInner}>
-          <span className={styles.logo} aria-hidden="true">🎮</span>
+          <span className={styles.logo} aria-hidden="true"><Gamepad2 size={28} strokeWidth={1.75} /></span>
           <div>
             <h1 className={styles.siteTitle}>{strings.app.title}</h1>
             <p className={styles.siteSubtitle}>{strings.app.subtitle}</p>
@@ -155,10 +156,10 @@ export default function App() {
               <span className={styles.idleIcon} aria-hidden="true">
                 {advancedOpen ? (
                   <>
-                    <span className={styles.idleIconDesktop}>{strings.idle.iconWithPanelDesktop}</span>
-                    <span className={styles.idleIconMobile}>{strings.idle.iconWithPanelMobile}</span>
+                    <span className={styles.idleIconDesktop}><ChevronLeft size={36} strokeWidth={1.5} /></span>
+                    <span className={styles.idleIconMobile}><ChevronUp size={36} strokeWidth={1.5} /></span>
                   </>
-                ) : strings.idle.iconWithoutPanel}
+                ) : <Settings size={36} strokeWidth={1.5} />}
               </span>
               <p>
                 {advancedOpen ? strings.idle.withPanel : strings.idle.withoutPanel}
@@ -183,6 +184,7 @@ export default function App() {
                         className={styles.btnRandom}
                         onClick={swapRandom}
                       >
+                        <Shuffle size={16} aria-hidden="true" />
                         {strings.results.swapRandom}
                       </button>
 
@@ -191,6 +193,7 @@ export default function App() {
                         className={styles.btnShowMore}
                         onClick={loadNext}
                       >
+                        <ListPlus size={16} aria-hidden="true" />
                         {strings.results.showMore}
                       </button>
                     </div>

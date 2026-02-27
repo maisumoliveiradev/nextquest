@@ -19,25 +19,21 @@ import type {
   RecommendationStatus,
 } from "../types/game";
 
-
-
 const PAGE_SIZE = 1;
-
 
 const BATCH_SIZE = 6;
 
-
 export interface UseGameRecommendationReturn {
   status: RecommendationStatus;
-  
+
   games: GameDetails[];
   error: string | null;
-  
+
   hasMore: boolean;
   recommend: (filters: GameFilters) => void;
-  
+
   swapRandom: () => void;
-  
+
   loadNext: () => void;
 }
 

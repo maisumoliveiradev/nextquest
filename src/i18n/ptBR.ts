@@ -15,13 +15,10 @@ export const strings = {
     withPanel: "Selecione os filtros ao lado e clique em Recomendar.",
     withoutPanel:
       "Selecione um gênero e sua RAM disponível, depois clique em Recomendar.",
-    iconWithPanelDesktop: "👈",
-    iconWithPanelMobile: "☝️",
-    iconWithoutPanel: "⚙️",
   },
 
   results: {
-    swapRandom: "🎲 Sortear outro jogo",
+    swapRandom: "Sortear outro jogo",
     showMore: "Ver mais jogos disponíveis para a configuração informada",
     loadingMore: "Carregando mais jogos…",
     endSingular: (n: number) => `${n} jogo encontrado com esses filtros.`,
@@ -49,32 +46,32 @@ export const strings = {
     clearSelection: "Limpar seleção",
     advancedFilters: "Filtros Avançados",
     ariaFiltersActive: (n: number) => `${n} filtros ativos`,
-    submit: "🎮 Recomendar",
+    submit: "Recomendar",
     submitting: "Buscando…",
   },
 
   platforms: {
     all: "Todos",
-    pc: "🖥️ PC",
-    browser: "🌐 Navegador",
+    pc: "PC",
+    browser: "Navegador",
   },
 
   advancedPanel: {
     ariaLabel: "Filtros avançados",
     title: "Filtros Avançados",
-    clearBtn: (n: number) => `✕ Limpar (${n})`,
+    clearBtn: (n: number) => `Limpar (${n})`,
   },
 
   gameCard: {
-    featuredBadge: "⭐ Recomendado para você",
+    featuredBadge: "Recomendado para você",
     ariaFeatured: "Recomendado para você",
     imgAlt: (title: string) => `Capa de ${title}`,
     metaPlatform: "Plataforma",
     metaRam: "RAM mín.",
     metaDev: "Dev",
-    playBtn: "Jogar grátis →",
-    platformPc: "🖥️ PC",
-    platformBrowser: "🌐 Navegador",
+    playBtn: "Jogar grátis",
+    platformPc: "PC",
+    platformBrowser: "Navegador",
   },
 
   states: {

@@ -1,4 +1,5 @@
 ﻿import type { GameDetails } from '../../types/game';
+import { Monitor, Globe, Star, ExternalLink } from 'lucide-react';
 import { parseRamRequirement } from '../../utils/gameUtils';
 import { strings } from '../../i18n/ptBR';
 import styles from './GameCard.module.css';
@@ -12,12 +13,6 @@ function formatRam(game: GameDetails): string {
   const ram = parseRamRequirement(game);
   if (ram === null) return '—';
   return ram < 1 ? `${Math.round(ram * 1024)} MB` : `${ram} GB`;
-}
-
-function platformLabel(platform: string): string {
-  if (platform.toLowerCase().includes('windows')) return strings.gameCard.platformPc;
-  if (platform.toLowerCase() === 'browser') return strings.gameCard.platformBrowser;
-  return platform;
 }
 
 export function GameCard({ game, isFirst = false }: GameCardProps) {
@@ -36,6 +31,7 @@ export function GameCard({ game, isFirst = false }: GameCardProps) {
         />
         {isFirst && (
           <span className={styles.featuredBadge} aria-label={strings.gameCard.ariaFeatured}>
+            <Star size={12} aria-hidden="true" />
             {strings.gameCard.featuredBadge}
           </span>
         )}
@@ -52,7 +48,13 @@ export function GameCard({ game, isFirst = false }: GameCardProps) {
         <dl className={styles.meta}>
           <div className={styles.metaItem}>
             <dt>{strings.gameCard.metaPlatform}</dt>
-            <dd>{platformLabel(game.platform)}</dd>
+            <dd>
+              {game.platform.toLowerCase().includes('windows')
+                ? <><Monitor size={13} aria-hidden="true" /> {strings.gameCard.platformPc}</>
+                : game.platform.toLowerCase() === 'browser'
+                  ? <><Globe size={13} aria-hidden="true" /> {strings.gameCard.platformBrowser}</>
+                  : game.platform}
+            </dd>
           </div>
           <div className={styles.metaItem}>
             <dt>{strings.gameCard.metaRam}</dt>
@@ -70,7 +72,7 @@ export function GameCard({ game, isFirst = false }: GameCardProps) {
           rel="noopener noreferrer"
           className={styles.playBtn}
         >
-          {strings.gameCard.playBtn}
+          {strings.gameCard.playBtn} <ExternalLink size={14} aria-hidden="true" />
         </a>
       </div>
     </article>

@@ -1,4 +1,5 @@
-﻿import { useEffect, useRef, useState, type FormEvent } from 'react';
+﻿import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { Monitor, Globe, Gamepad2, TriangleAlert } from 'lucide-react';
 import type { Platform } from '../../types/game';
 import { TAG_CATEGORIES } from '../../utils/gameUtils';
 import { strings } from '../../i18n/ptBR';
@@ -19,10 +20,10 @@ interface FilterBarProps {
   onSubmit: (e: FormEvent) => void;
 }
 
-const PLATFORMS: { value: Platform; label: string }[] = [
+const PLATFORMS: { value: Platform; label: ReactNode }[] = [
   { value: 'all',     label: strings.platforms.all },
-  { value: 'pc',      label: strings.platforms.pc },
-  { value: 'browser', label: strings.platforms.browser },
+  { value: 'pc',      label: <><Monitor size={14} aria-hidden="true" /> {strings.platforms.pc}</> },
+  { value: 'browser', label: <><Globe size={14} aria-hidden="true" /> {strings.platforms.browser}</> },
 ];
 
 const GENRES = TAG_CATEGORIES['Gênero'];
@@ -201,7 +202,7 @@ export function FilterBar({
           role="alert"
           aria-hidden={!errors.genres}
         >
-          {errors.genres ? `⚠ ${errors.genres}` : ' '}
+          {errors.genres ? <><TriangleAlert size={12} aria-hidden="true" /> {errors.genres}</> : ' '}
         </p>
       </div>
 
@@ -274,7 +275,10 @@ export function FilterBar({
             {strings.filterBar.submitting}
           </>
         ) : (
-          strings.filterBar.submit
+          <>
+            <Gamepad2 size={16} aria-hidden="true" />
+            {strings.filterBar.submit}
+          </>
         )}
       </button>
     </form>

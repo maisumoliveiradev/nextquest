@@ -1,4 +1,5 @@
-﻿import { TAG_CATEGORIES } from '../../utils/gameUtils';
+﻿import { X } from 'lucide-react';
+import { TAG_CATEGORIES } from '../../utils/gameUtils';
 import { strings } from '../../i18n/ptBR';
 import styles from './AdvancedPanel.module.css';
 
@@ -44,6 +45,7 @@ export function AdvancedPanel({
           onClick={onClear}
           tabIndex={selectedTags.length === 0 ? -1 : 0}
         >
+          <X size={13} aria-hidden="true" />
           {strings.advancedPanel.clearBtn(selectedTags.length)}
         </button>
       </div>
