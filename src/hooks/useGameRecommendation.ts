@@ -3,6 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 
 import {
   fetchGamesFilter,
+  fetchGamesList,
   fetchGameDetails,
   fetchWithConcurrencyLimit,
 } from "../services/api";
@@ -10,6 +11,7 @@ import {
   filterByRam,
   parseRamRequirement,
   MAX_DETAIL_CANDIDATES,
+  TAG_CATEGORIES,
 } from "../utils/gameUtils";
 import type {
   GameDetails,
@@ -19,23 +21,26 @@ import type {
 
 // ─── Constantes ───────────────────────────────────────────────────────────────
 
-/** Jogos exibidos por página / carregamento via scroll */
-const PAGE_SIZE = 9;
+/** Jogo exibido inicialmente (1 por vez) */
+const PAGE_SIZE = 1;
+
+/** Quantidade de jogos carregados por lote no scroll infinito */
+const BATCH_SIZE = 6;
 
 // ─── Interface pública do hook ────────────────────────────────────────────────
 
 export interface UseGameRecommendationReturn {
   status: RecommendationStatus;
-  /** Jogos atualmente exibidos (acumula a cada loadMore) */
+  /** Jogos atualmente exibidos */
   games: GameDetails[];
   error: string | null;
   /** Ainda há jogos no pool aguardando exibição */
   hasMore: boolean;
-  /** Verdadeiro durante o breve delay do loadMore (mini-loading no footer) */
-  isLoadingMore: boolean;
   recommend: (filters: GameFilters) => void;
-  /** Carrega a próxima página de 8 jogos do pool em memória */
-  loadMore: () => void;
+  /** Carrega o próximo jogo do pool (substitui o atual) */
+  swapRandom: () => void;
+  /** Carrega o próximo lote (BATCH_SIZE jogos) do pool */
+  loadNext: () => void;
 }
 
 // ─── Busca de candidatos (fora do componente para ser pura) ──────────────────
@@ -43,8 +48,15 @@ export interface UseGameRecommendationReturn {
 async function findCandidates(filters: GameFilters): Promise<GameDetails[]> {
   const { genres, platform, ramGB } = filters;
 
-  // 1. Single request via /filter?tag=a.b.c (endpoint oficial FreeToGame)
-  const allGames = await fetchGamesFilter(genres, platform);
+  const ALL_GENRES = TAG_CATEGORIES["G\u00eanero"];
+  const allSelected = genres.length >= ALL_GENRES.length;
+
+  // 1. Se todos os gêneros estão selecionados, busca todos os jogos sem filtro
+  //    (o endpoint /filter usa lógica AND — exigiria que o jogo tivesse TODOS os tags)
+  //    Se apenas um gênero, usa /filter normalmente.
+  const allGames = allSelected
+    ? await fetchGamesList({ platform })
+    : await fetchGamesFilter(genres, platform);
   if (allGames.length === 0) return [];
 
   // 2. Embaralha para variedade e limita candidatos (rate limit: 10 req/s → 5)
@@ -79,12 +91,9 @@ export function useGameRecommendation(): UseGameRecommendationReturn {
   const [games, setGames] = useState<GameDetails[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [hasMore, setHasMore] = useState(false);
-  const [isLoadingMore, setIsLoadingMore] = useState(false);
 
   /** Pool de jogos aprovados ainda não exibidos */
   const poolRef = useRef<GameDetails[]>([]);
-  /** Guard para evitar loadMore concorrente */
-  const loadingMoreRef = useRef(false);
 
   const mutation = useMutation({
     mutationFn: findCandidates,
@@ -95,7 +104,6 @@ export function useGameRecommendation(): UseGameRecommendationReturn {
       setGames([]);
       setError(null);
       setHasMore(false);
-      setIsLoadingMore(false);
     },
 
     onSuccess: (candidates) => {
@@ -126,25 +134,25 @@ export function useGameRecommendation(): UseGameRecommendationReturn {
     [mutation],
   );
 
-  const loadMore = useCallback(() => {
-    if (loadingMoreRef.current || poolRef.current.length === 0) return;
-
-    loadingMoreRef.current = true;
-    setIsLoadingMore(true);
-
-    // Breve delay para que o spinner seja visível antes de renderizar os cards
-    setTimeout(() => {
-      const pool = poolRef.current;
-      const nextPage = pool.slice(0, PAGE_SIZE);
-      const rest = pool.slice(PAGE_SIZE);
-      poolRef.current = rest;
-
-      setGames((prev) => [...prev, ...nextPage]);
-      setHasMore(rest.length > 0);
-      setIsLoadingMore(false);
-      loadingMoreRef.current = false;
-    }, 350);
+  /** Troca o jogo exibido pelo próximo do pool (sorteia outro) */
+  const swapRandom = useCallback(() => {
+    if (poolRef.current.length === 0) return;
+    const pool = poolRef.current;
+    const next = pool[0];
+    poolRef.current = pool.slice(1);
+    setGames([next]);
+    setHasMore(pool.slice(1).length > 0);
   }, []);
 
-  return { status, games, error, hasMore, isLoadingMore, recommend, loadMore };
+  /** Carrega o próximo lote de BATCH_SIZE jogos do pool */
+  const loadNext = useCallback(() => {
+    const pool = poolRef.current;
+    if (pool.length === 0) return;
+    const next = pool.slice(0, BATCH_SIZE);
+    poolRef.current = pool.slice(BATCH_SIZE);
+    setGames((prev) => [...prev, ...next]);
+    setHasMore(pool.slice(BATCH_SIZE).length > 0);
+  }, []);
+
+  return { status, games, error, hasMore, recommend, swapRandom, loadNext };
 }
