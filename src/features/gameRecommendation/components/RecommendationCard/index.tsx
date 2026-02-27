@@ -24,11 +24,11 @@ function PlatformIcon({ platform }: PlatformIconProps) {
 
 export function RecommendationCard({ game, isFirst = false }: RecommendationCardProps) {
   return (
-    <Card $featured={isFirst} aria-label={game.title}>
+    <Card $featured={isFirst} aria-label={game?.title}>
       <ThumbnailWrapper>
         <Thumbnail
-          src={game.thumbnail}
-          alt={strings.gameCard.imgAlt(game.title)}
+          src={game?.thumbnail}
+          alt={strings.gameCard.imgAlt(game?.title ?? '')}
           loading="lazy"
         />
         {isFirst && (
@@ -37,17 +37,17 @@ export function RecommendationCard({ game, isFirst = false }: RecommendationCard
             {strings.gameCard.featuredBadge}
           </FeaturedBadge>
         )}
-        <GenrePill>{game.genre}</GenrePill>
+        <GenrePill>{game?.genre}</GenrePill>
       </ThumbnailWrapper>
 
       <Body>
-        <Title>{game.title}</Title>
-        <Description>{game.short_description}</Description>
+        <Title>{game?.title}</Title>
+        <Description>{game?.short_description}</Description>
 
         <Meta>
           <MetaItem>
             <dt>{strings.gameCard.metaPlatform}</dt>
-            <dd><PlatformIcon platform={game.platform} /></dd>
+            <dd><PlatformIcon platform={game?.platform ?? ''} /></dd>
           </MetaItem>
           <MetaItem>
             <dt>{strings.gameCard.metaRam}</dt>
@@ -55,12 +55,12 @@ export function RecommendationCard({ game, isFirst = false }: RecommendationCard
           </MetaItem>
           <MetaItem>
             <dt>{strings.gameCard.metaDev}</dt>
-            <dd title={game.developer}>{game.developer}</dd>
+            <dd title={game?.developer}>{game?.developer}</dd>
           </MetaItem>
         </Meta>
 
         <PlayBtn
-          href={game.game_url}
+          href={game?.game_url}
           target="_blank"
           rel="noopener noreferrer"
         >
