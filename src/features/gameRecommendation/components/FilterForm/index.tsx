@@ -4,7 +4,14 @@ import type { Platform } from '../../types/filters';
 import { TAG_CATEGORIES } from '../../utils/tagCategories';
 import { strings } from '../../../../i18n/ptBR';
 import type { FilterFormProps } from './types';
-import styles from './styles.module.css';
+import {
+  Bar, Group, GroupLabel, PlatformTabs, PlatformTab,
+  RamWrapper, RamInput, Divider, AdvancedBtn, AdvancedIcon, Badge,
+  FieldError, FieldErrorHidden, SubmitBtn, Spinner,
+  GenreDropdownWrapper, GenreDropdownTrigger, GenreDropdownLabel,
+  Chevron, GenreBadge, GenreDropdownMenu, GenreOption, GenreCheckmark,
+  SrOnly, ClearGenresBtn,
+} from './styles';
 
 const PLATFORMS: { value: Platform; label: ReactNode }[] = [
   { value: 'all', label: strings.platforms.all },
@@ -62,17 +69,18 @@ function GenreDropdown({ selected, onChange, hasError }: GenreDropdownProps) {
   }
 
   return (
-    <div className={styles.genreDropdownWrapper} ref={ref}>
-      <button
+    <GenreDropdownWrapper ref={ref}>
+      <GenreDropdownTrigger
         type="button"
-        className={`${styles.genreDropdownTrigger} ${open ? styles.genreDropdownTriggerOpen : ''} ${hasError ? styles.inputError : ''}`}
+        $open={open}
+        $hasError={hasError}
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="listbox"
         aria-expanded={open}
       >
-        <span className={styles.genreDropdownLabel}>{label}</span>
-        <svg
-          className={`${styles.chevron} ${open ? styles.chevronUp : ''}`}
+        <GenreDropdownLabel>{label}</GenreDropdownLabel>
+        <Chevron
+          $open={open}
           viewBox="0 0 20 20"
           fill="currentColor"
           aria-hidden="true"
@@ -82,62 +90,57 @@ function GenreDropdown({ selected, onChange, hasError }: GenreDropdownProps) {
             d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
             clipRule="evenodd"
           />
-        </svg>
+        </Chevron>
         {selected.length > 0 && (
-          <span className={styles.genreBadge}>{selected.length}</span>
+          <GenreBadge>{selected.length}</GenreBadge>
         )}
-      </button>
+      </GenreDropdownTrigger>
 
       {open && (
-        <div className={styles.genreDropdownMenu} role="listbox" aria-multiselectable="true">
-          <label
-            className={`${styles.genreOption} ${styles.genreSelectAll} ${allSelected ? styles.genreOptionChecked : ''}`}
+        <GenreDropdownMenu role="listbox" aria-multiselectable="true">
+          <GenreOption
+            $checked={allSelected}
+            $selectAll
             role="option"
             aria-selected={allSelected}
           >
-            <input
+            <SrOnly
               type="checkbox"
-              className={styles.srOnly}
               checked={allSelected}
               onChange={handleSelectAll}
             />
-            <span className={styles.genreCheckmark} aria-hidden="true" />
+            <GenreCheckmark aria-hidden="true" />
             {strings.filterBar.selectAll}
-          </label>
+          </GenreOption>
 
           {GENRES.map((genre) => {
             const checked = selected.includes(genre);
             return (
-              <label
+              <GenreOption
                 key={genre}
-                className={`${styles.genreOption} ${checked ? styles.genreOptionChecked : ''}`}
+                $checked={checked}
                 role="option"
                 aria-selected={checked}
               >
-                <input
+                <SrOnly
                   type="checkbox"
-                  className={styles.srOnly}
                   checked={checked}
                   onChange={() => toggle(genre)}
                 />
-                <span className={styles.genreCheckmark} aria-hidden="true" />
+                <GenreCheckmark aria-hidden="true" />
                 {formatLabel(genre)}
-              </label>
+              </GenreOption>
             );
           })}
 
           {selected.length > 0 && (
-            <button
-              type="button"
-              className={styles.clearGenresBtn}
-              onClick={() => onChange([])}
-            >
+            <ClearGenresBtn type="button" onClick={() => onChange([])}>
               {strings.filterBar.clearSelection}
-            </button>
+            </ClearGenresBtn>
           )}
-        </div>
+        </GenreDropdownMenu>
       )}
-    </div>
+    </GenreDropdownWrapper>
   );
 }
 
@@ -156,121 +159,114 @@ export function FilterForm({
   onSubmit,
 }: FilterFormProps) {
   return (
-    <form
-      className={styles.bar}
+    <Bar
       onSubmit={onSubmit}
       noValidate
       aria-label={strings.filterBar.ariaForm}
     >
-      <div className={styles.group}>
-        <span className={styles.groupLabel}>{strings.filterBar.labelPlatform}</span>
-        <div
-          className={styles.platformTabs}
+      <Group>
+        <GroupLabel as="span">{strings.filterBar.labelPlatform}</GroupLabel>
+        <PlatformTabs
           role="group"
           aria-label={strings.filterBar.labelPlatform}
         >
           {PLATFORMS.map(({ value, label }) => (
-            <button
+            <PlatformTab
               key={value}
               type="button"
               role="radio"
               aria-checked={platform === value}
-              className={`${styles.platformTab} ${platform === value ? styles.platformTabActive : ''}`}
+              $active={platform === value}
               onClick={() => onPlatformChange(value)}
             >
               {label}
-            </button>
+            </PlatformTab>
           ))}
-        </div>
-        <p className={styles.fieldErrorHidden} aria-hidden="true">&nbsp;</p>
-      </div>
+        </PlatformTabs>
+        <FieldErrorHidden aria-hidden="true">&nbsp;</FieldErrorHidden>
+      </Group>
 
-      <span className={styles.divider} aria-hidden="true" />
+      <Divider aria-hidden="true" />
 
-      <div className={styles.group}>
-        <span className={styles.groupLabel}>{strings.filterBar.labelGenre}</span>
+      <Group>
+        <GroupLabel as="span">{strings.filterBar.labelGenre}</GroupLabel>
         <GenreDropdown
           selected={selectedGenres}
           onChange={onGenresChange}
           hasError={!!errors.genres}
         />
-        <p
-          className={errors.genres ? styles.fieldError : styles.fieldErrorHidden}
-          role="alert"
-          aria-hidden={!errors.genres}
-        >
-          {errors.genres ? (
-            <><TriangleAlert size={12} aria-hidden="true" /> {errors.genres}</>
-          ) : ' '}
-        </p>
-      </div>
+        {errors.genres ? (
+          <FieldError role="alert">
+            <TriangleAlert size={12} aria-hidden="true" /> {errors.genres}
+          </FieldError>
+        ) : (
+          <FieldErrorHidden aria-hidden="true">&nbsp;</FieldErrorHidden>
+        )}
+      </Group>
 
-      <span className={styles.divider} aria-hidden="true" />
+      <Divider aria-hidden="true" />
 
-      <div className={styles.group}>
-        <label htmlFor="ram-bar" className={styles.groupLabel}>
+      <Group>
+        <GroupLabel as="label" htmlFor="ram-bar">
           {strings.filterBar.labelRam}
-        </label>
-        <div className={styles.ramWrapper}>
-          <input
+        </GroupLabel>
+        <RamWrapper>
+          <RamInput
             id="ram-bar"
             type="number"
             min="0.5"
             step="0.5"
             placeholder={strings.filterBar.ramPlaceholder}
-            className={`${styles.ramInput} ${errors.ram ? styles.inputError : ''}`}
+            $hasError={!!errors.ram}
             value={ram}
             onChange={(e) => onRamChange(e.target.value)}
             aria-describedby={errors.ram ? 'bar-ram-error' : undefined}
           />
-          <p
-            id="bar-ram-error"
-            className={errors.ram ? styles.fieldError : styles.fieldErrorHidden}
-            role="alert"
-            aria-hidden={!errors.ram}
-          >
-            {errors.ram ?? ' '}
-          </p>
-        </div>
-      </div>
+          {errors.ram ? (
+            <FieldError id="bar-ram-error" role="alert" aria-hidden={!errors.ram}>
+              {errors.ram}
+            </FieldError>
+          ) : (
+            <FieldErrorHidden aria-hidden="true">&nbsp;</FieldErrorHidden>
+          )}
+        </RamWrapper>
+      </Group>
 
-      <span className={styles.divider} aria-hidden="true" />
+      <Divider aria-hidden="true" />
 
-      <button
+      <AdvancedBtn
         type="button"
-        className={`${styles.advancedBtn} ${advancedOpen ? styles.advancedBtnActive : ''}`}
+        $active={advancedOpen}
         onClick={onAdvancedToggle}
         aria-expanded={advancedOpen}
         aria-controls="advanced-panel"
       >
-        <svg
-          className={styles.advancedIcon}
+        <AdvancedIcon
           viewBox="0 0 20 20"
           fill="currentColor"
           aria-hidden="true"
         >
           <path d="M3 4a1 1 0 011-1h12a1 1 0 010 2H4a1 1 0 01-1-1zm2 4a1 1 0 011-1h8a1 1 0 010 2H6a1 1 0 01-1-1zm3 4a1 1 0 011-1h2a1 1 0 010 2h-2a1 1 0 01-1-1z" />
-        </svg>
+        </AdvancedIcon>
         {strings.filterBar.advancedFilters}
         {activeTagCount > 0 && (
-          <span
-            className={styles.badge}
+          <Badge
+            $inActive={!advancedOpen}
             aria-label={strings.filterBar.ariaFiltersActive(activeTagCount)}
           >
             {activeTagCount}
-          </span>
+          </Badge>
         )}
-      </button>
+      </AdvancedBtn>
 
-      <button
+      <SubmitBtn
         type="submit"
-        className={styles.submitBtn}
         disabled={isLoading}
         aria-busy={isLoading}
       >
         {isLoading ? (
           <>
-            <span className={styles.spinner} aria-hidden="true" />
+            <Spinner aria-hidden="true" />
             {strings.filterBar.submitting}
           </>
         ) : (
@@ -279,7 +275,7 @@ export function FilterForm({
             {strings.filterBar.submit}
           </>
         )}
-      </button>
-    </form>
+      </SubmitBtn>
+    </Bar>
   );
 }
