@@ -132,5 +132,14 @@ export function useGameRecommendation(): UseGameRecommendationReturn {
     setHasMore(false);
   }, []);
 
-  return { status, games, error, hasMore, recommend, swapRandom, loadNext, showAll };
+  return {
+    status,
+    games,
+    error,
+    hasMore,
+    recommend,
+    swapRandom,
+    loadNext,
+    showAll,
+  };
 }
