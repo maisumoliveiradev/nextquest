@@ -1,2 +1,2 @@
-export { useGameRecommendation } from './useGameRecommendation';
-export type { UseGameRecommendationReturn } from './useGameRecommendation';
+export { useGameRecommendation } from "./useGameRecommendation";
+export type { UseGameRecommendationReturn } from "./useGameRecommendation";

@@ -1,16 +1,24 @@
-import { useCallback, useRef, useState } from 'react';
-import { useMutation } from '@tanstack/react-query';
+import { useCallback, useRef, useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 
 import {
   fetchGamesFilter,
   fetchGamesList,
   fetchGameDetails,
   fetchWithConcurrencyLimit,
-} from '../api';
-import { filterGamesByRam, parseRamRequirement, TAG_CATEGORIES } from '../utils';
-import { MAX_DETAIL_CANDIDATES, PAGE_SIZE, BATCH_SIZE } from '../../../shared/constants';
-import type { GameDetails, RecommendationStatus } from '../types/game';
-import type { GameFilters } from '../types/filters';
+} from "../api";
+import {
+  filterGamesByRam,
+  parseRamRequirement,
+  TAG_CATEGORIES,
+} from "../utils";
+import {
+  MAX_DETAIL_CANDIDATES,
+  PAGE_SIZE,
+  BATCH_SIZE,
+} from "../../../shared/constants";
+import type { GameDetails, RecommendationStatus } from "../types/game";
+import type { GameFilters } from "../types/filters";
 
 export interface UseGameRecommendationReturn {
   status: RecommendationStatus;
@@ -24,7 +32,7 @@ export interface UseGameRecommendationReturn {
 
 async function findCandidates(filters: GameFilters): Promise<GameDetails[]> {
   const { genres, platform, ramGB } = filters;
-  const ALL_GENRES = TAG_CATEGORIES['Gênero'];
+  const ALL_GENRES = TAG_CATEGORIES["Gênero"];
   const allSelected = genres.length >= ALL_GENRES.length;
 
   const allGames = allSelected
@@ -53,7 +61,7 @@ async function findCandidates(filters: GameFilters): Promise<GameDetails[]> {
 }
 
 export function useGameRecommendation(): UseGameRecommendationReturn {
-  const [status, setStatus] = useState<RecommendationStatus>('idle');
+  const [status, setStatus] = useState<RecommendationStatus>("idle");
   const [games, setGames] = useState<GameDetails[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [hasMore, setHasMore] = useState(false);
@@ -65,7 +73,7 @@ export function useGameRecommendation(): UseGameRecommendationReturn {
 
     onMutate: () => {
       poolRef.current = [];
-      setStatus('loading');
+      setStatus("loading");
       setGames([]);
       setError(null);
       setHasMore(false);
@@ -73,7 +81,7 @@ export function useGameRecommendation(): UseGameRecommendationReturn {
 
     onSuccess: (candidates) => {
       if (candidates.length === 0) {
-        setStatus('empty');
+        setStatus("empty");
         return;
       }
       const firstPage = candidates.slice(0, PAGE_SIZE);
@@ -81,12 +89,12 @@ export function useGameRecommendation(): UseGameRecommendationReturn {
       poolRef.current = rest;
       setGames(firstPage);
       setHasMore(rest.length > 0);
-      setStatus('success');
+      setStatus("success");
     },
 
     onError: (err: Error) => {
-      setStatus('error');
-      setError(err.message ?? 'Erro desconhecido ao buscar jogos.');
+      setStatus("error");
+      setError(err.message ?? "Erro desconhecido ao buscar jogos.");
     },
   });
 
