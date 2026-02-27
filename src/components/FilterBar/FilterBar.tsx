@@ -65,12 +65,18 @@ function GenreDropdown({ selected, onChange, hasError }: GenreDropdownProps) {
     );
   }
 
+  const allSelected = selected.length === GENRES.length;
+
   const label =
-    selected.length === 0
+    selected.length === 0 || allSelected
       ? strings.filterBar.genreAll
       : selected.length === 1
         ? formatLabel(selected[0])
         : strings.filterBar.genrePlural(selected.length);
+
+  function handleSelectAll() {
+    onChange(allSelected ? [] : [...GENRES]);
+  }
 
   return (
     <div className={styles.genreDropdownWrapper} ref={ref}>
@@ -92,6 +98,22 @@ function GenreDropdown({ selected, onChange, hasError }: GenreDropdownProps) {
 
       {open && (
         <div className={styles.genreDropdownMenu} role="listbox" aria-multiselectable="true">
+          {/* Opção "Selecionar todos" */}
+          <label
+            className={`${styles.genreOption} ${styles.genreSelectAll} ${allSelected ? styles.genreOptionChecked : ''}`}
+            role="option"
+            aria-selected={allSelected}
+          >
+            <input
+              type="checkbox"
+              className={styles.srOnly}
+              checked={allSelected}
+              onChange={handleSelectAll}
+            />
+            <span className={styles.genreCheckmark} aria-hidden="true" />
+            {strings.filterBar.selectAll}
+          </label>
+
           {GENRES.map((genre) => {
             const checked = selected.includes(genre);
             return (
@@ -167,6 +189,8 @@ export function FilterBar({
             </button>
           ))}
         </div>
+        {/* Placeholder para igualar altura com grupos que têm erro */}
+        <p className={styles.fieldErrorHidden} aria-hidden="true">&nbsp;</p>
       </div>
 
       <span className={styles.divider} aria-hidden="true" />
@@ -179,6 +203,13 @@ export function FilterBar({
           onChange={onGenresChange}
           hasError={!!errors.genres}
         />
+        <p
+          className={errors.genres ? styles.fieldError : styles.fieldErrorHidden}
+          role="alert"
+          aria-hidden={!errors.genres}
+        >
+          {errors.genres ? `⚠ ${errors.genres}` : ' '}
+        </p>
       </div>
 
       <span className={styles.divider} aria-hidden="true" />
@@ -200,11 +231,14 @@ export function FilterBar({
             onChange={(e) => onRamChange(e.target.value)}
             aria-describedby={errors.ram ? 'bar-ram-error' : undefined}
           />
-          {errors.ram && (
-            <p id="bar-ram-error" className={styles.fieldError} role="alert">
-              {errors.ram}
-            </p>
-          )}
+          <p
+            id="bar-ram-error"
+            className={errors.ram ? styles.fieldError : styles.fieldErrorHidden}
+            role="alert"
+            aria-hidden={!errors.ram}
+          >
+            {errors.ram ?? ' '}
+          </p>
         </div>
       </div>
 
@@ -226,7 +260,7 @@ export function FilterBar({
         >
           <path d="M3 4a1 1 0 011-1h12a1 1 0 010 2H4a1 1 0 01-1-1zm2 4a1 1 0 011-1h8a1 1 0 010 2H6a1 1 0 01-1-1zm3 4a1 1 0 011-1h2a1 1 0 010 2h-2a1 1 0 01-1-1z" />
         </svg>
-        Advanced Filters
+        {strings.filterBar.advancedFilters}
         {activeTagCount > 0 && (
           <span className={styles.badge} aria-label={strings.filterBar.ariaFiltersActive(activeTagCount)}>
             {activeTagCount}
@@ -234,15 +268,6 @@ export function FilterBar({
         )}
       </button>
 
-      {/* ── Erro de gêneros ───────────────────────────────────────────── */}
-      {errors.genres && (
-        <p className={styles.fieldError} role="alert">
-          ⚠ {errors.genres}
-        </p>
-      )}
-
-      {/* ── Spacer ────────────────────────────────────────────────────── */}
-      <span className={styles.spacer} />
 
       {/* ── Submit ────────────────────────────────────────────────────── */}
       <button
