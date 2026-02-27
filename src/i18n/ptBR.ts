@@ -29,8 +29,10 @@ export const strings = {
     iconWithoutPanel: "⚙️",
   },
 
-  // ─── Resultados / infinite scroll ─────────────────────────────────────────
+  // ─── Resultados ────────────────────────────────────────────────────────────
   results: {
+    swapRandom: "🎲 Sortear outro jogo",
+    showMore: "Ver mais jogos disponíveis para a configuração informada",
     loadingMore: "Carregando mais jogos…",
     endSingular: (n: number) => `${n} jogo encontrado com esses filtros.`,
     endPlural: (n: number) => `${n} jogos encontrados com esses filtros.`,
@@ -55,6 +57,7 @@ export const strings = {
     genreAll: "Todos os gêneros",
     genreSingular: (tag: string) => tag,
     genrePlural: (n: number) => `${n} gêneros`,
+    selectAll: "Selecionar todos",
     clearSelection: "Limpar seleção",
     advancedFilters: "Filtros Avançados",
     ariaFiltersActive: (n: number) => `${n} filtros ativos`,
@@ -65,7 +68,7 @@ export const strings = {
   // ─── Plataformas ───────────────────────────────────────────────────────────
   platforms: {
     all: "Todos",
-    pc: "🖥 PC",
+    pc: "🖥️ PC",
     browser: "🌐 Navegador",
   },
 
@@ -85,7 +88,7 @@ export const strings = {
     metaRam: "RAM mín.",
     metaDev: "Dev",
     playBtn: "Jogar grátis →",
-    platformPc: "🖥 PC",
+    platformPc: "🖥️ PC",
     platformBrowser: "🌐 Navegador",
   },
 
