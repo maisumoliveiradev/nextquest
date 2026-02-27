@@ -134,14 +134,16 @@ export function useGameRecommendation(): UseGameRecommendationReturn {
     [mutation],
   );
 
-  /** Troca o jogo exibido pelo próximo do pool (sorteia outro) */
+  /** Sorteia aleatoriamente um jogo do pool e o exibe (remove do pool) */
   const swapRandom = useCallback(() => {
     if (poolRef.current.length === 0) return;
     const pool = poolRef.current;
-    const next = pool[0];
-    poolRef.current = pool.slice(1);
+    const idx = Math.floor(Math.random() * pool.length);
+    const next = pool[idx];
+    const remaining = pool.filter((_, i) => i !== idx);
+    poolRef.current = remaining;
     setGames([next]);
-    setHasMore(pool.slice(1).length > 0);
+    setHasMore(remaining.length > 0);
   }, []);
 
   /** Carrega o próximo lote de BATCH_SIZE jogos do pool */
